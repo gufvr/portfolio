@@ -212,4 +212,5 @@ Não quero apenas apresentar o que construí, mas também compartilhar como cons
 
 Gustavo Favero
 
+[LinkeDin](https://www.linkedin.com/in/gufvr/)
 [GitHub](https://github.com/gufvr)
