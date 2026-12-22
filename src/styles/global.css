@@ -1,0 +1,47 @@
+:root{color-scheme:dark;--bg:#0c0c0e;--surface:#18181b;--muted:#a1a1aa;--text:#f4f4f5;--accent:#c4b5fd;--line:#303036} :root[data-theme=light]{color-scheme:light;--bg:#fafaf9;--surface:#fff;--muted:#606068;--text:#18181b;--accent:#6d28d9;--line:#dedee2}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button{color:inherit;background:none;border:0;cursor:pointer;font-size:1.2rem}.top,main,footer{width:min(1120px,calc(100% - 40px));margin:auto}.top{min-height:86px;display:flex;align-items:center;gap:26px;border-bottom:1px solid var(--line)}.brand{font-size:1.4rem;font-weight:750;letter-spacing:-.06em}.brand span,.accent{color:var(--accent)}nav{display:flex;gap:24px;margin-left:auto;font-size:.86rem;color:var(--muted)}.controls{display:flex;gap:16px;align-items:center;font-size:.8rem}.hero{padding:clamp(90px,14vw,180px) 0 110px}.eyebrow,.label{font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;font-size:.72rem;color:var(--accent)}h1{font-size:clamp(3.2rem,8vw,7.1rem);letter-spacing:-.07em;line-height:1.03;margin:24px 0}.hero p{max-width:650px;color:var(--muted);font-size:clamp(1rem,2vw,1.2rem)}section{padding:72px 0;border-top:1px solid var(--line)}.heading{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:35px}h2{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.05em;margin:0}h3{font-size:1.5rem;letter-spacing:-.04em;margin:0 0 8px}.feature{background:var(--surface);padding:clamp(26px,5vw,60px);border:1px solid var(--line);border-radius:10px}.feature h3{font-size:clamp(2.5rem,6vw,4rem)}.feature p,.row p,.copy{color:var(--muted);max-width:700px}.links{display:flex;flex-wrap:wrap;gap:20px;margin-top:25px;font-size:.9rem}.links a{border-bottom:1px solid var(--accent)}.row{display:grid;grid-template-columns:1fr 2fr auto;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}.row p{margin:0}.detail{max-width:760px;padding:90px 0}.detail h1{font-size:clamp(3rem,8vw,6rem)}.detail h2{font-size:1.8rem;margin-top:55px}.detail p,.detail li{color:var(--muted)}footer{padding:35px 0 55px;display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}@media(max-width:650px){.top{flex-wrap:wrap;padding:20px 0;gap:16px}nav{order:3;width:100%;justify-content:space-between;margin:0}.controls{margin-left:auto}.hero{padding:85px 0}section{padding:55px 0}.row{grid-template-columns:1fr;gap:8px}.heading{display:block}.heading .label{display:block;margin-top:10px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--type-hero:clamp(2.35rem,5.4vw,5rem);--type-h2:clamp(1.7rem,3.1vw,2.625rem);--type-h3:clamp(1.125rem,1.8vw,1.5rem);--type-meta:.8rem}
+body{font-size:1rem}.hero{padding:clamp(65px,8vw,112px) 0 clamp(65px,7vw,95px)}
+h1{font-size:var(--type-hero);letter-spacing:-.055em;line-height:1.08;margin:20px 0;max-width:100%}
+.hero p{font-size:clamp(1rem,1.3vw,1.125rem);max-width:620px}
+h2{font-size:var(--type-h2);line-height:1.15}h3{font-size:var(--type-h3)}
+.eyebrow,.label{font-size:var(--type-meta)}section{padding:clamp(48px,5vw,64px) 0}
+.heading{margin-bottom:28px}.feature h3{font-size:clamp(1.75rem,3vw,2.5rem)}
+.hero-actions{align-items:center;gap:24px}.hero-actions .primary-action{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;background:var(--text);color:var(--bg);border:1px solid var(--text);border-radius:5px;font-weight:650}
+.hero-actions .primary-action:hover{background:var(--accent);border-color:var(--accent)}
+.controls{gap:8px}.controls a,.controls button,.language-unavailable{min-height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:5px;padding:6px 10px}
+.controls button{font-size:1.1rem}.controls a:hover,.controls button:hover{border-color:var(--accent);color:var(--accent)}
+.language-unavailable{color:var(--muted);font-size:.75rem}.detail h1{font-size:var(--type-hero)}.detail h2{font-size:var(--type-h2)}
+@media(max-width:650px){.hero{padding:64px 0 65px}section{padding:48px 0}}
+
+/* Page transition tuning */
+:root{--page-fade-out:250ms;--page-fade-in:450ms;--page-blur:6px;--page-shift:8px;--page-easing:cubic-bezier(0.22,1,0.36,1)}
+@media (prefers-reduced-motion: no-preference){
+  ::view-transition-old(root){animation:page-out var(--page-fade-out) var(--page-easing) both}
+  ::view-transition-new(root){animation:page-in var(--page-fade-in) var(--page-easing) both}
+  @keyframes page-out{to{opacity:0;filter:blur(var(--page-blur));transform:translateY(var(--page-shift))}}
+  @keyframes page-in{from{opacity:0;filter:blur(var(--page-blur));transform:translateY(calc(var(--page-shift) * -1))}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+}
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+
+/* State transitions are declared on the base styles so entry and exit both animate. */
+:root{--micro-duration:300ms;--micro-easing:cubic-bezier(0.22,1,0.36,1)}
+a,button,.feature,.row,.language-unavailable{
+  transition:
+    color var(--micro-duration) var(--micro-easing),
+    background-color var(--micro-duration) var(--micro-easing),
+    border-color var(--micro-duration) var(--micro-easing),
+    box-shadow var(--micro-duration) var(--micro-easing),
+    transform var(--micro-duration) var(--micro-easing);
+}
+a:hover,.feature:hover{transform:translateY(-2px)}
+button:active,.primary-action:active{transform:scale(.98)}
+::view-transition-old(root){animation-duration:var(--page-fade-out);animation-timing-function:var(--page-easing)}
+::view-transition-new(root){animation-duration:var(--page-fade-in);animation-timing-function:var(--page-easing)}
+::view-transition-old(top),::view-transition-new(top){animation:none}
+@media(prefers-reduced-motion:reduce){
+  a,button,.feature,.row,.language-unavailable{transition:none}
+  a:hover,.feature:hover,button:active,.primary-action:active{transform:none}
+}
