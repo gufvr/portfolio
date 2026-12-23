@@ -258,7 +258,7 @@ Nenhum problema crítico ou de prioridade alta foi reportado nesta revisão.
 - [x] Executar o build.
 - [x] Verificar a presença das cinco rotas geradas.
 - [x] Realizar uma busca inicial por credenciais evidentes.
-- [ ] Concluir a validação dos cenários de regressão.
+- [x] Concluir a validação dos cenários de regressão.
 - [x] Realizar revisão independente focada.
 
 **Limitação identificada:**
@@ -329,7 +329,23 @@ A validação por build não comprova comportamento visual ou de navegação no 
 
 ### MISSÃO 008 | Project Showcase
 
-**Status:** Implementada; inspeção visual e revisão independente pendentes.
+**Atividades:**
+
+- [x] Implementei o showcase com capturas e dados de métricas.
+- [x] Acrescentei expansão e lightbox localizados.
+
+**Validação técnica:**
+
+- [x] Executei o build e confirmei cinco rotas.
+- [ ] Confirmar regressões de navegação e tema ainda pendentes.
+
+**Validação humana:**
+
+- [x] Confirmei a inspeção mobile e desktop do showcase.
+- [ ] Concluir inspeções restantes de teclado, foco, animação e navegação.
+- [ ] Concluir revisão independente.
+
+**Status:** Implementada; inspeção mobile e desktop do autor confirmada; demais validações e revisão independente pendentes.
 
 **Especialistas:** ATLAS e FORGE.
 
@@ -348,3 +364,164 @@ A validação por build não comprova comportamento visual ou de navegação no 
 **Refinamento interativo:** compactei o destaque e acrescentei controle acessível de expansão da interface, com transição de altura, opacidade e seta, respeitando movimento reduzido. Integrei um lightbox reutilizável às capturas e à arte de métricas, com dialog, zoom, controles localizados e limpeza na navegação. Contextualizei BV como exemplo configurável em português e inglês. Mantive a fonte e o período dos indicadores, os assets originais e a pendência de typecheck.
 
 **Validação e limitações do refinamento:** executei npm run build após as mudanças; as cinco rotas foram geradas. A inspeção de animações, teclado, foco, rolagem, troca de tema e navegação no navegador permanece pendente. Aprendi que a troca do DOM pelo ClientRouter exige limpar estados transitórios como o modal antes da navegação.
+
+**Inspeção do autor:** validei o showcase em mobile e desktop. A revisão independente permanece pendente.
+
+### MISSÃO 009 | Tech Stack
+
+**Especialista:** FORGE; modelo solicitado gpt-6.1-terra, esforço Medium; efetivos não confirmados.
+
+**Objetivo:** apresentar tecnologias em uma seção localizada e reutilizável.
+
+**Atividades:**
+
+- [x] Implementei componente e dados tipados da Tech Stack.
+- [x] Retomei a implementação após bloqueio da sandbox.
+
+**Validação técnica:**
+
+- [x] Executei o build e confirmei cinco rotas.
+
+**Validação humana:**
+
+- [ ] Concluir inspeção visual final e revisão independente.
+
+**Decisão e aprendizado:** separei dados de apresentação para preservar a equivalência entre idiomas.
+
+**Status:** Implementação concluída; inspeção visual final e revisão independente pendentes.
+
+Organizei tecnologias presentes nos meus projetos em dados reutilizáveis, distinguindo áreas em aprendizado. A primeira tentativa foi bloqueada por restrições da sandbox; retomei a implementação após autorização. Mantive a incompatibilidade do astro check como pendência.
+
+### MISSÃO 009.1 | Tech Stack Refinement
+
+**Status:** Implementada; inspeção visual final e revisão independente pendentes.
+
+**Especialista:** FORGE; modelo solicitado gpt-6.1-terra, esforço Low; efetivos não confirmados.
+
+**Objetivo:** melhorar a distribuição e a legibilidade da Tech Stack.
+
+**Atividades:**
+
+- [x] Ajustei categorias, legibilidade e distinção entre uso e aprendizado.
+- [x] Removi QA Quest como tecnologia e retomei o trabalho após bloqueio de escrita.
+
+**Validação técnica:**
+
+- [x] Executei o build e confirmei cinco rotas.
+
+**Validação humana:**
+
+- [ ] Concluir inspeção visual final e revisão independente.
+
+**Aprendizado:** uma grade responsiva e nomes legíveis ajudam a apresentar tecnologias sem criar indicadores arbitrários.
+
+Refinei a distribuição das categorias e a legibilidade, distingui tecnologias em projetos de conhecimentos em aprendizado e removi QA Quest da lista de tecnologias. Mantive os textos equivalentes em português e inglês. A inspeção visual e a revisão independente permanecem pendentes.
+
+No backlog, registrei o erro HTTP 404 de favicon.ico observado durante minha inspeção no navegador; sua correção permanece pendente.
+
+### MISSÃO 009.2 | Tech Stack Final Polish
+
+**Status:** Parcial; inspeção visual final, confirmação individual de marcas e revisão independente pendentes.
+
+**Especialista:** FORGE; modelo solicitado gpt-6.1-terra, esforço Low; efetivos não confirmados.
+
+**Objetivo:** integrar ícones locais e refinar nomenclatura e documentação.
+
+**Atividades:**
+
+- [x] Integrei nove SVGs locais da biblioteca comunitária Simple Icons.
+- [x] Adotei Ferramentas e plataformas / Tools & Platforms e Aprendizado na prática / Applied learning.
+- [ ] Confirmar origem individual e condições de marca para os ícones e os logos de Orca ADE e OpenAI Codex.
+
+**Validação técnica:**
+
+- [x] Executei o build e confirmei cinco rotas.
+- [x] Verifiquei caminhos dos SVGs e ausência de scripts e referências externas relatadas na entrega.
+
+**Validação humana:**
+
+- [ ] Confirmar contraste e apresentação em ambos os idiomas e temas.
+- [ ] Concluir revisão independente.
+
+**Decisões e fontes:** os arquivos vieram de https://github.com/simple-icons/simple-icons; a licença geral e as marcas devem ser verificadas individualmente, conforme https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md. O símbolo Google Chrome é uma representação comunitária para Chrome Extensions, não um logo específico da API. Mantive Orca ADE e OpenAI Codex em texto por falta de asset e permissão confirmados.
+
+**Resultado e aprendizado:** mantive os assets locais e aprendi a distinguir licença de arquivo de direitos sobre a marca.
+
+### MISSÃO 009.2.1 | Final Corrections
+
+**Status:** Parcial; validações humanas, revisão independente e licenças individuais pendentes.
+
+**Especialista:** FORGE; modelo solicitado gpt-6.1-terra, esforço Low; efetivos não confirmados.
+
+**Objetivo:** corrigir o alinhamento das métricas, investigar marcas e atualizar o roadmap oficial.
+
+**Atividades:**
+
+- [x] Organizei o componente de métricas em título, valor e descrição, mantendo os dados originais.
+- [x] Consultei fontes de marca de Git, Google e OpenAI e mantive os nomes Orca ADE e OpenAI Codex em texto.
+- [ ] Concluir a confirmação individual das licenças e diretrizes dos demais ícones comunitários.
+
+**Validação técnica:**
+
+- [x] Executei o build e confirmei as cinco rotas.
+- [x] Inspecionei nove SVGs como XML e verifiquei caminhos e ausência de scripts e referências externas indevidas.
+- [x] Executei git diff --check, com avisos de LF para CRLF.
+
+**Validação humana:**
+
+- [ ] Validar o alinhamento das métricas, responsividade e acessibilidade nos dois idiomas e temas.
+- [ ] Concluir revisão independente.
+
+**Decisões e fontes:** Git indica atribuição CC BY 3.0 para seu logo em https://git-scm.com/downloads/logos e política de marca em https://git-scm.com/about/trademark. Consultei https://openai.com/brand/ e https://about.google/brand-resource-center/guidance/. O uso da licença da biblioteca não confirma automaticamente direitos de terceiros.
+
+**Resultado e aprendizado:** centralizei a apresentação das métricas e diferenciei licenças de arquivos e direitos de marca. Os percentuais de sistemas somam 98%; mantive os valores e não atribuí os 2% restantes.
+
+**Limitações e pendências:** preservar a incompatibilidade de astro check com TypeScript, o HTTP 404 de favicon.ico, regressões e revisões independentes pendentes, definição das instalações, distribuição completa dos sistemas e avaliações LilacKeys não verificadas. A duplicidade histórica da MISSÃO 007.1 permanece sem alteração retroativa.
+
+### MISSÃO 009.2.2 | Project Showcase & Component Reusability
+
+**Status:** Parcial; inspeção visual e revisão independente pendentes. **Especialista:** FORGE; modelo solicitado gpt-6.1-terra, effort Medium; efetivos não confirmados.
+
+**Objetivo:** reduzir a densidade do showcase e reutilizar a apresentação de tecnologias.
+
+**Atividades:**
+
+- [x] Centralizei os ícones existentes e criei badges de tecnologias para projetos e Tech Stack.
+- [x] Separei indicadores principais e detalhes expansíveis, preservando os valores originais.
+- [x] Corrigi checkboxes de validações ainda pendentes.
+
+**Validação técnica:**
+
+- [x] Executei npm run build e confirmei cinco rotas estáticas.
+- [ ] Verificar regressões de interação e acessibilidade no navegador.
+
+**Validação humana:**
+
+- [ ] Inspecionar mobile, desktop, temas e idiomas.
+- [ ] Solicitar revisão independente na missão 009.3.
+
+**Decisões e aprendizado:** reutilizei ícones locais e details/summary; aprendi a separar os indicadores principais da distribuição detalhada. Para novos projetos, associe tecnologias documentadas em projectTechnologies na Home e use TechnologyBadge.
+
+**Limitações:** preservar pendências do favicon, astro check, licenças de marcas, definição das instalações e distribuição de sistemas que soma 98%.
+
+### MISSÃO 009.3 | Independent Review
+
+**Status:** Planejada. **Especialista:** SENTINEL. **Modelo recomendado:** Terra. **Effort recomendado:** Medium; execução e valores efetivos ainda não confirmados.
+
+**Objetivo:** revisar independentemente a Tech Stack, as métricas e a documentação após autorização.
+
+**Atividades:**
+
+- [ ] Revisar o escopo e as evidências das alterações.
+
+**Validação técnica:**
+
+- [ ] Verificar regressões, assets, fontes e acessibilidade.
+
+**Validação humana:**
+
+- [ ] Aguardar inspeção e aceite do autor.
+
+**Decisão e aprendizado esperado:** farei revisão independente após autorização, distinguindo build de validação visual.
+
+Nos próximos registros de missão, manterei checkboxes de execução e validação.

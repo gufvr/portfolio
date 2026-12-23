@@ -1,5 +1,21 @@
 ---
 import { lilacMetrics as m } from '../data/lilacMetrics';
-const { pt } = Astro.props;
+import LilacMetrics from './LilacMetrics.astro';
+const { pt, compact = false, detailsOnly = false } = Astro.props;
+const formatChange = (value: string) => pt ? value : value.replace(',', '.');
 ---
-<dl class="lilac-metrics"><div><dt>{pt ? 'Instalações reportadas' : 'Reported installs'}</dt><dd>{m.installs}</dd><small>+{m.installsChange}</small></div><div><dt>{pt ? 'Usuários semanais' : 'Weekly users'}</dt><dd>{m.weekly}</dd><small>+{m.weeklyChange}</small></div><div><dt>{pt ? 'Brasil / Estados Unidos' : 'Brazil / United States'}</dt><dd>{m.brazil} / {m.usa}</dd></div><div><dt>{pt ? 'Idiomas: português brasileiro / português de Portugal / inglês dos EUA' : 'Languages: Brazilian Portuguese / European Portuguese / US English'}</dt><dd>{m.ptBr} / {m.ptPt} / {m.enUs}</dd></div><div><dt>{pt ? 'Sistemas: Windows / outros' : 'Systems: Windows / other'}</dt><dd>{m.windows} / {m.otherSystems}</dd></div></dl><p class="metric-source">{pt ? 'Fonte: Google Analytics do projeto. Período:' : 'Source: project Google Analytics. Period:'} {m.period}. {pt ? 'Variações em relação ao período anterior. A definição de instalações ainda está em confirmação.' : 'Changes compared with the previous period. The definition of installs is still being confirmed.'}</p>
+<dl class="lilac-metrics">
+  {!detailsOnly && <><div><dt>{pt ? 'Instalações reportadas' : 'Reported installs'}</dt><dd>{m.installs.toLocaleString(pt ? 'pt-BR' : 'en-US')}</dd><dd class="metric-detail">+{formatChange(m.installsChange)}</dd></div>
+  <div><dt>{pt ? 'Usuários semanais' : 'Weekly users'}</dt><dd>{m.weekly.toLocaleString(pt ? 'pt-BR' : 'en-US')}</dd><dd class="metric-detail">+{formatChange(m.weeklyChange)}</dd></div>
+  </>}{!compact && <><div><dt>{pt ? 'Países' : 'Countries'}</dt><dd>{m.brazil} / {m.usa}</dd><dd class="metric-detail">{pt ? 'Brasil / Estados Unidos' : 'Brazil / United States'}</dd></div>
+  <div><dt>{pt ? 'Idiomas' : 'Languages'}</dt><dd>{m.ptBr} / {m.ptPt} / {m.enUs}</dd><dd class="metric-detail"><abbr title={pt ? 'Português brasileiro' : 'Brazilian Portuguese'}>PT-BR</abbr> / <abbr title={pt ? 'Português de Portugal' : 'European Portuguese'}>PT-PT</abbr> / <abbr title={pt ? 'Inglês dos Estados Unidos' : 'US English'}>EN-US</abbr></dd></div>
+  <div><dt>{pt ? 'Sistemas' : 'Systems'}</dt><dd>{m.windows} / {m.otherSystems}</dd><dd class="metric-detail">{pt ? 'Windows / Outros' : 'Windows / Other'}</dd></div>
+</>}</dl>
+{detailsOnly && <p class="metric-source">{pt ? 'Os 2% restantes dos sistemas ainda não foram identificados.' : 'The remaining 2% of systems have not yet been identified.'}</p>}<p class="metric-source">{pt ? 'Fonte: Google Analytics do projeto. Período:' : 'Source: project Google Analytics. Period:'} {m.period}. {pt ? 'Variações em relação ao período anterior. A definição de instalações ainda está em confirmação.' : 'Changes compared with the previous period. The definition of installs is still being confirmed.'}</p>
+<!-- distribution details -->
+{compact && <details class="impact-details"><summary>{pt ? 'Ver detalhes do impacto' : 'Explore impact details'}</summary><LilacMetrics pt={pt} detailsOnly /></details>}
+<style>
+  .lilac-metrics > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: .25rem; min-width: 0; }
+  .lilac-metrics dd:not(.metric-detail) { margin: 0; white-space: nowrap; font-size: clamp(1rem, 1.4vw, 1.5rem); }
+  .lilac-metrics dd.metric-detail { margin: 0; font-size: .8rem; font-weight: normal; color: var(--muted); }
+</style>

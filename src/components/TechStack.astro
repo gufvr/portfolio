@@ -1,0 +1,26 @@
+---
+import { techStack } from '../data/techStack';
+import TechnologyBadge from './TechnologyBadge.astro';
+const { pt } = Astro.props;
+---
+<section id="tech-stack" aria-labelledby="tech-heading">
+  <div class="heading"><h2 id="tech-heading">Tech Stack</h2><span class="label">Stack / Tech</span></div>
+  <p class="copy">{pt ? 'Tecnologias utilizadas nos meus projetos e conhecimentos em desenvolvimento.' : 'Technologies used in my projects and skills I am developing.'}</p>
+  <div class="tech-grid">
+    {techStack.map(group => <div class="tech-group">
+      <div class="tech-title"><h3>{pt ? group.title.pt : group.title.en}</h3><span class="tech-status">{group.learning ? (pt ? 'Aprendizado na prática' : 'Applied learning') : (pt ? 'Em projetos' : 'In projects')}</span></div>
+      <ul>{group.items.map(item => <li><TechnologyBadge name={item.name} /></li>)}</ul>
+    </div>)}
+  </div>
+</section>
+<style>
+  .tech-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .tech-group { border-top: 1px solid var(--line); padding-top: 1rem; min-width: 0; }
+  .tech-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
+  .tech-group h3 { font-size: 1rem; margin: 0; }
+  .tech-status { color: var(--muted); font-size: .8rem; }
+  .tech-group ul { list-style: none; padding: 0; margin: .85rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tech-group li { display: flex; }
+  .tech-group img { display: block; width: 18px; height: 18px; object-fit: contain; }
+  @media (min-width: 620px) { .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
