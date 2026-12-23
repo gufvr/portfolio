@@ -1,0 +1,35 @@
+---
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+<details class="showcase-disclosure">
+  <summary><span class="showcase-open">{label}</span><span class="showcase-close">{label === 'Conheça a interface' ? 'Recolher interface' : 'Hide interface'}</span><span class="showcase-chevron" aria-hidden="true">↓</span></summary>
+  <div class="showcase-panel"><slot /></div>
+</details>
+<script>
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const summary = event.target.closest<HTMLElement>('.showcase-disclosure > summary');
+    const details = summary?.parentElement as HTMLDetailsElement | null;
+    const panel = details?.querySelector<HTMLElement>('.showcase-panel');
+    if (!summary || !details || !panel) return;
+    event.preventDefault();
+    const opening = details.dataset.expanded !== 'true';
+    details.dataset.expanded = String(opening);
+    const current = panel.getBoundingClientRect().height;
+    panel.getAnimations().forEach(animation => animation.cancel());
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      details.open = opening;
+      panel.style.height = '';
+      panel.style.opacity = '';
+      return;
+    }
+    if (opening) details.open = true;
+    const target = opening ? panel.scrollHeight : 0;
+    panel.style.overflow = 'hidden';
+    const animation = panel.animate([{ height: current + 'px', opacity: current ? 1 : 0 }, { height: target + 'px', opacity: opening ? 1 : 0 }], { duration: 400, easing: 'cubic-bezier(.22,1,.36,1)' });
+    animation.onfinish = () => { if (!opening) details.open = false; panel.style.height = ''; panel.style.opacity = ''; panel.style.overflow = ''; };
+  });
+</script>

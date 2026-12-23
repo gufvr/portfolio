@@ -1,0 +1,8 @@
+---
+const { name, alt } = Astro.props;
+const base = '/images/projects/lilackeys/';
+const dimensions = { dashboard: { dark: [1919, 1079], light: [1919, 1073] }, editor: { dark: [790, 744], light: [787, 747] }, 'snippet-bv': { dark: [791, 911], light: [793, 913] } };
+const size = dimensions[name];
+---
+<picture class="theme-image theme-image-dark"><button type="button" class="image-trigger" data-lightbox aria-label={alt}><img src={`${base}${name}-dark.png`} alt={alt} width={size.dark[0]} height={size.dark[1]} loading="lazy" decoding="async" /></button></picture>
+<picture class="theme-image theme-image-light"><button type="button" class="image-trigger" data-lightbox aria-label={alt}><img src={`${base}${name}-light.png${name === 'dashboard' ? '?v=2' : ''}`} alt={alt} width={size.light[0]} height={size.light[1]} loading="lazy" decoding="async" /></button></picture>

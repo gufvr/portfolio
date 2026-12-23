@@ -1,0 +1,64 @@
+<dialog class="image-lightbox" aria-label="Image viewer">
+  <button class="lightbox-close" type="button" aria-label="Close image">×</button>
+  <img alt="" />
+</dialog>
+<script>
+  let opener: HTMLElement | null = null;
+  let oldOverflow = '';
+  let closeGeneration = 0;
+  function closeLightbox(dialog: HTMLDialogElement, restore = true) {
+    if (!dialog.open || dialog.classList.contains('is-closing')) return;
+    const generation = ++closeGeneration;
+    dialog.classList.add('is-closing');
+    const finish = () => {
+      if (!dialog.open || generation !== closeGeneration) return;
+      dialog.close();
+      dialog.classList.remove('is-closing');
+      document.documentElement.style.overflow = oldOverflow;
+      if (restore && opener?.isConnected) opener.focus();
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+    else {
+      const animations = dialog.getAnimations().filter((animation) =>
+        animation instanceof CSSAnimation && animation.animationName === 'lightbox-out'
+      );
+      if (animations.length === 0) finish();
+      else Promise.allSettled(animations.map((animation) => animation.finished)).then(finish);
+    }
+  }
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const dialog = document.querySelector<HTMLDialogElement>('.image-lightbox');
+    if (!dialog) return;
+    const button = event.target.closest<HTMLButtonElement>('[data-lightbox]');
+    if (button && !dialog.open) {
+      const image = button.querySelector<HTMLImageElement>('img');
+      const enlarged = dialog.querySelector<HTMLImageElement>('img');
+      if (!image || !enlarged) return;
+      opener = button;
+      enlarged.src = image.currentSrc || image.src;
+      enlarged.alt = image.alt;
+      const pt = document.documentElement.lang.toLowerCase().startsWith('pt');
+      dialog.setAttribute('aria-label', pt ? 'Visualização ampliada' : 'Expanded image');
+      dialog.querySelector('button')?.setAttribute('aria-label', pt ? 'Fechar imagem' : 'Close image');
+      oldOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      dialog.showModal();
+      dialog.querySelector('button')?.focus();
+    } else if (event.target === dialog || event.target.closest('.lightbox-close')) closeLightbox(dialog);
+  });
+  document.addEventListener('cancel', (event) => {
+    if (event.target instanceof HTMLDialogElement && event.target.matches('.image-lightbox')) {
+      event.preventDefault();
+      closeLightbox(event.target);
+    }
+  }, true);
+  document.addEventListener('astro:before-swap', () => {
+    const dialog = document.querySelector<HTMLDialogElement>('.image-lightbox');
+    if (dialog?.open) {
+      closeGeneration++;
+      dialog.close();
+      document.documentElement.style.overflow = oldOverflow;
+    }
+  });
+</script>

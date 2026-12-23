@@ -259,10 +259,92 @@ Nenhum problema crítico ou de prioridade alta foi reportado nesta revisão.
 - [x] Verificar a presença das cinco rotas geradas.
 - [x] Realizar uma busca inicial por credenciais evidentes.
 - [ ] Concluir a validação dos cenários de regressão.
-- [ ] Realizar revisão independente focada.
+- [x] Realizar revisão independente focada.
 
 **Limitação identificada:**
 
 A execução de `astro check` foi bloqueada por uma incompatibilidade reportada com a versão instalada do TypeScript.
 
 A investigação dessa incompatibilidade permanece no backlog técnico.
+
+### MISSÃO 007.1 | Foundation Review Corrections
+
+**Status:** Implementada; revisão focada concluída na missão 007.2.
+
+**Especialista:** FORGE.
+
+**Objetivo:** corrigir os quatro achados QA-001 a QA-004 da revisão independente.
+
+- [x] Gerar a rota equivalente de idioma a partir da página atual e preservar query e fragmento no clique.
+- [x] Acompanhar mudanças da preferência do sistema sem substituir preferência manual.
+- [x] Centralizar o destino localizado do estudo de caso nos dados opcionais do projeto.
+- [x] Atualizar o README preservando a narrativa em primeira pessoa.
+- [x] Registrar no roadmap as métricas e materiais pendentes de confirmação.
+- [x] Executar o build, que gerou cinco rotas.
+
+**Decisões:**
+
+- Mantive os valores de instalações e avaliação como pendentes de confirmação de origem e data.
+- Mantive `astro check` como pendência técnica: a ferramenta disponível reportou incompatibilidade com TypeScript 7; não alterei dependências.
+- Mantive animações, ClientRouter e suporte a `prefers-reduced-motion`.
+
+**Limitações:**
+
+A missão 007.1 não validou todos os cenários de navegação contextual em navegador. O tema e as animações tinham validações humanas anteriores; isso não cobre query/hash nem mudança da preferência do sistema durante a sessão.
+
+### MISSÃO 007.2 | Targeted Review
+
+**Status:** Revisão focada concluída; ver parecer abaixo.
+
+**Especialistas:** ATLAS e SENTINEL.
+
+**Objetivo:** revisar exclusivamente as correções QA-001 a QA-004 e regressões diretamente relacionadas.
+
+- [x] Confirmar branch, commit, remoto e estado Git: `main`, `cf6cf8d`, `origin` configurado; árvore limpa antes da revisão.
+- [x] Revisar navegação localizada, query e fragmento, tema, documentação e destino de estudo de caso orientado pelos dados.
+- [x] Executar `npm run build`; cinco rotas estáticas foram geradas.
+- [x] Registrar a incompatibilidade de `astro check` com TypeScript 7 como pendência técnica.
+
+**Decisões:**
+
+- Não publiquei como verificadas as métricas de 791 instalações ou cinco estrelas; continuam condicionadas à confirmação de origem e data.
+- Não tratei como executados os cenários humanos que ainda não foram confirmados.
+- Mantive a revisão no escopo QA-001 a QA-004.
+
+**Limitações:**
+
+A validação por build não comprova comportamento visual ou de navegação no navegador. A verificação de ausência de listeners duplicados é estática; a revisão identificou que o listener delegado de idioma não tem guarda global própria caso o script inline seja reexecutado.
+
+**Parecer:** APPROVED WITH NOTES. O build passou e não foi identificado bloqueio funcional estático nos dados localizados de estudo de caso ou na sincronização de tema. Permanece como nota a possibilidade de listener de idioma duplicado em reexecução de script inline; o comportamento é idempotente, mas merece confirmação em navegação repetida. Os cenários de query/fragmento e mudança de preferência do sistema também dependem de inspeção humana.
+
+**Pendências remanescentes:**
+
+- Confirmar no navegador alternância de idioma com query e fragmento após navegação via ClientRouter.
+- Confirmar mudança de tema do sistema durante a sessão sem preferência manual e precedência da preferência manual salva.
+- Confirmar que navegações repetidas não acumulam listeners de idioma.
+- Referência anterior de 791 instalações: superada pelo valor reportado de 787 para 22/11/2026 a 21/12/2026, conforme capturas fornecidas pelo autor. Confirmar a definição exata da métrica de instalações e obter evidência da avaliação de cinco estrelas antes de publicá-la.
+- Adicionar capturas reais dos projetos e implementar o favicon.
+- Resolver a compatibilidade de typecheck sem alterar dependências nesta missão.
+- Corrigir listener duplicado somente se a inspeção confirmar impacto; não há revisão adicional iniciada.
+
+### MISSÃO 008 | Project Showcase
+
+**Status:** Implementada; inspeção visual e revisão independente pendentes.
+
+**Especialistas:** ATLAS e FORGE.
+
+**Objetivo:** apresentar a interface, o contexto e indicadores do LilacKeys no portfólio.
+
+**Atividades e decisões:** utilizei o SVG original transparente e as capturas originais dos temas claro e escuro. Organizei imagens por CSS conforme o tema, sem novos listeners, e centralizei os indicadores em dados tipados. Apresentei a configuração da macro BV sem afirmar que a captura mostra sua execução externa.
+
+**Assets:** logo SVG, capturas dashboard, editor e snippet BV em ambos os temas e arte metrics-showcase fornecidos pelo autor. Mantive os PNGs originais; a otimização WebP ainda requer avaliação visual e ferramenta disponível.
+
+**Métricas:** capturas do painel fornecidas pelo autor, período de 22/11/2026 a 21/12/2026. O painel reporta 787 instalações e 15 usuários semanais; a definição exata de instalações permanece pendente. A avaliação de cinco estrelas não está confirmada. A arte é uma visualização gráfica baseada nos dados, não captura do painel.
+
+**Validação e limitações:** build e inspeção visual devem ser conferidos no resultado desta missão. Preservar a pendência de compatibilidade do astro check com TypeScript. Verificar legibilidade, alternância de tema, responsividade e links em navegador.
+
+**Aprendizados:** mantive os dados acessíveis em texto e separei a identidade do produto dos mecanismos de navegação e tema.
+
+**Refinamento interativo:** compactei o destaque e acrescentei controle acessível de expansão da interface, com transição de altura, opacidade e seta, respeitando movimento reduzido. Integrei um lightbox reutilizável às capturas e à arte de métricas, com dialog, zoom, controles localizados e limpeza na navegação. Contextualizei BV como exemplo configurável em português e inglês. Mantive a fonte e o período dos indicadores, os assets originais e a pendência de typecheck.
+
+**Validação e limitações do refinamento:** executei npm run build após as mudanças; as cinco rotas foram geradas. A inspeção de animações, teclado, foco, rolagem, troca de tema e navegação no navegador permanece pendente. Aprendi que a troca do DOM pelo ClientRouter exige limpar estados transitórios como o modal antes da navegação.

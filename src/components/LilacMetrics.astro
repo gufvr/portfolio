@@ -1,0 +1,5 @@
+---
+import { lilacMetrics as m } from '../data/lilacMetrics';
+const { pt } = Astro.props;
+---
+<dl class="lilac-metrics"><div><dt>{pt ? 'Instalações reportadas' : 'Reported installs'}</dt><dd>{m.installs}</dd><small>+{m.installsChange}</small></div><div><dt>{pt ? 'Usuários semanais' : 'Weekly users'}</dt><dd>{m.weekly}</dd><small>+{m.weeklyChange}</small></div><div><dt>{pt ? 'Brasil / Estados Unidos' : 'Brazil / United States'}</dt><dd>{m.brazil} / {m.usa}</dd></div><div><dt>{pt ? 'Idiomas: português brasileiro / português de Portugal / inglês dos EUA' : 'Languages: Brazilian Portuguese / European Portuguese / US English'}</dt><dd>{m.ptBr} / {m.ptPt} / {m.enUs}</dd></div><div><dt>{pt ? 'Sistemas: Windows / outros' : 'Systems: Windows / other'}</dt><dd>{m.windows} / {m.otherSystems}</dd></div></dl><p class="metric-source">{pt ? 'Fonte: Google Analytics do projeto. Período:' : 'Source: project Google Analytics. Period:'} {m.period}. {pt ? 'Variações em relação ao período anterior. A definição de instalações ainda está em confirmação.' : 'Changes compared with the previous period. The definition of installs is still being confirmed.'}</p>
