@@ -1,8 +1,12 @@
 ---
 import { lilacMetrics as m } from '../data/lilacMetrics';
-import LilacMetrics from './LilacMetrics.astro';
 const { pt, compact = false, detailsOnly = false } = Astro.props;
-const formatChange = (value: string) => pt ? value : value.replace(',', '.');
+const formatChange = (value: number) => new Intl.NumberFormat(pt ? 'pt-BR' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value) + '%';
+const distributions = [
+  { title: pt ? 'Países' : 'Countries', items: [{ name: pt ? 'Brasil' : 'Brazil', value: m.brazil }, { name: pt ? 'Estados Unidos' : 'United States', value: m.usa }] },
+  { title: pt ? 'Idiomas' : 'Languages', items: [{ name: pt ? 'Português brasileiro' : 'Brazilian Portuguese', value: m.ptBr }, { name: pt ? 'Português de Portugal' : 'European Portuguese', value: m.ptPt }, { name: pt ? 'Inglês dos Estados Unidos' : 'US English', value: m.enUs }] },
+  { title: pt ? 'Sistemas' : 'Systems', items: [{ name: 'Windows', value: m.windows }, { name: pt ? 'Outros' : 'Other', value: m.otherSystems }] },
+];
 ---
 <dl class="lilac-metrics">
   {!detailsOnly && <><div><dt>{pt ? 'Instalações reportadas' : 'Reported installs'}</dt><dd>{m.installs.toLocaleString(pt ? 'pt-BR' : 'en-US')}</dd><dd class="metric-detail">+{formatChange(m.installsChange)}</dd></div>
@@ -13,9 +17,30 @@ const formatChange = (value: string) => pt ? value : value.replace(',', '.');
 </>}</dl>
 {detailsOnly && <p class="metric-source">{pt ? 'Os 2% restantes dos sistemas ainda não foram identificados.' : 'The remaining 2% of systems have not yet been identified.'}</p>}<p class="metric-source">{pt ? 'Fonte: Google Analytics do projeto. Período:' : 'Source: project Google Analytics. Period:'} {m.period}. {pt ? 'Variações em relação ao período anterior. A definição de instalações ainda está em confirmação.' : 'Changes compared with the previous period. The definition of installs is still being confirmed.'}</p>
 <!-- distribution details -->
-{compact && <details class="impact-details"><summary>{pt ? 'Ver detalhes do impacto' : 'Explore impact details'}</summary><LilacMetrics pt={pt} detailsOnly /></details>}
+{compact && <details class="impact-details"><summary>{pt ? 'Ver detalhes do impacto' : 'Explore impact details'} <span class="impact-chevron" aria-hidden="true">↓</span></summary>
+  <div class="distribution-grid">
+    {distributions.map(group => <section class="distribution-group"><h4>{group.title}</h4><ul>{group.items.map(item => <li><div class="distribution-label"><span>{item.name}</span><span>{item.value}</span></div><div class="distribution-track" aria-hidden="true"><div class="distribution-fill" style={`width: ${item.value}`} /></div></li>)}</ul></section>)}
+  </div>
+  <p class="metric-source">{pt ? 'Os 2% restantes dos sistemas ainda não foram identificados.' : 'The remaining 2% of systems have not yet been identified.'}</p>
+  <p class="metric-source">{pt ? 'Fonte: Google Analytics do projeto. Período:' : 'Source: project Google Analytics. Period:'} {m.period}. {pt ? 'Variações em relação ao período anterior. A definição de instalações ainda está em confirmação.' : 'Changes compared with the previous period. The definition of installs is still being confirmed.'}</p>
+</details>}
 <style>
   .lilac-metrics > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: .25rem; min-width: 0; }
   .lilac-metrics dd:not(.metric-detail) { margin: 0; white-space: nowrap; font-size: clamp(1rem, 1.4vw, 1.5rem); }
   .lilac-metrics dd.metric-detail { margin: 0; font-size: .8rem; font-weight: normal; color: var(--muted); }
+  .impact-details summary { display: flex; align-items: center; gap: .6rem; cursor: pointer; color: var(--accent); list-style: none; transition: color .2s ease; }
+  .impact-details summary::-webkit-details-marker { display: none; }
+  .impact-details summary::marker { content: ''; }
+  .impact-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .impact-details summary:hover { color: var(--text); }
+  .impact-chevron { display: inline-block; transition: transform 400ms cubic-bezier(.22,1,.36,1); }
+  .impact-details[open] .impact-chevron { transform: rotate(180deg); }
+  .distribution-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
+  .distribution-group h4 { margin: 0 0 .75rem; }
+  .distribution-group ul { list-style: none; padding: 0; margin: 0; }
+  .distribution-group li + li { margin-top: .75rem; }
+  .distribution-label { display: flex; justify-content: space-between; gap: .75rem; font-size: .85rem; }
+  .distribution-track { height: 5px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); margin-top: .35rem; overflow: hidden; }
+  .distribution-fill { height: 100%; background: var(--accent); border-radius: inherit; }
+  @media (prefers-reduced-motion: reduce) { .impact-details summary, .impact-chevron { transition: none; } }
 </style>

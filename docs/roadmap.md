@@ -504,6 +504,65 @@ No backlog, registrei o erro HTTP 404 de favicon.ico observado durante minha ins
 
 **Limitações:** preservar pendências do favicon, astro check, licenças de marcas, definição das instalações e distribuição de sistemas que soma 98%.
 
+### MISSÃO 009.2.3 | Disclosure & Metrics Refinement
+
+**Status:** Implementação concluída; inspeção humana e revisão independente pendentes.
+
+**Especialista:** FORGE. **Modelo e effort solicitados:** gpt-6.1-terra, Low; valores efetivos não confirmados.
+
+**Objetivo:** uniformizar os controles expansíveis e tornar as distribuições do LilacKeys mais fáceis de interpretar.
+
+**Atividades:**
+
+- [x] Removi visualmente o marcador nativo e adicionei seta que gira conforme a abertura dos detalhes.
+- [x] Apresentei barras individuais de países, idiomas e sistemas usando os valores originais, sem normalizar os 98% de sistemas.
+- [x] Mantive a fonte, o período, as ressalvas e a apresentação detalhada do estudo de caso.
+
+**Validação técnica:**
+
+- [x] Executei npm run build e confirmei cinco rotas estáticas.
+- [x] Conferi sete barras e a seta no HTML gerado de cada idioma, os estilos no CSS e executei git diff --check.
+
+**Validação humana:**
+
+- [ ] Inspecionar expansão, teclado, temas, idiomas e responsividade no navegador.
+- [ ] Solicitar revisão independente na missão 009.3.
+
+**Decisões e resultado:** usei details e summary sem JavaScript adicional, trilhos discretos e texto visível para cada percentual. Mantive as barras decorativas para evitar informação redundante aos leitores de tela.
+
+**Aprendizado:** uma escala comum de 0 a 100% preserva a proporção dos dados e evidencia distribuições incompletas.
+
+**Limitações e pendências:** não confirmei os 2% restantes dos sistemas nem a definição de instalações. Permanecem pendentes inspeção visual, revisão independente, favicon, astro check e condições individuais das marcas.
+
+
+### MISSÃO 009.2.4 | Technology Badges & Localization
+
+**Status:** Parcial; inspeção visual, revisão independente e ícones adicionais pendentes.
+**Especialista:** FORGE. **Modelo e effort solicitados:** gpt-6.1-terra, Low; efetivos não confirmados.
+**Objetivo:** padronizar badges e localizar as variações percentuais.
+
+**Atividades:**
+
+- [x] Ajustei alinhamento dos badges e colunas dos projetos sem altura fixa.
+- [x] Armazenei as variações como números e formatei duas casas por idioma durante a geração.
+- [ ] Confirmar assets e condições de marca dos ícones adicionais antes de integrá-los.
+- [x] Registrei a aprovação visual das barras da MISSÃO 009.2.3 informada pelo autor.
+
+**Validação técnica:**
+
+- [x] Executei npm run build e confirmei as cinco rotas.
+- [x] Conferi no HTML gerado as duas variações na Home e no estudo de caso em PT-BR e EN.
+- [x] Executei git diff --check, com avisos de conversão LF para CRLF.
+
+**Validação humana:**
+
+- [ ] Verificar alinhamento, responsividade, contraste e temas no navegador.
+- [ ] Solicitar revisão independente na MISSÃO 009.3.
+
+**Decisões e resultado:** usei alinhamento flex e colunas consistentes, sem altura fixa. Mantive nomes textuais para ícones não confirmados. O portfólio não deve sugerir associação ou endosso das marcas.
+**Fontes avaliadas:** https://www.cypress.io/press-kit oferece assets de imprensa; https://playwright.dev/ e https://github.com/microsoft/playwright/blob/main/LICENSE distinguem licença do código e marcas; https://www.w3.org/html/logo/faq.html descreve atribuição CC BY 3.0 para HTML5; https://tailwindcss.com/brand estabelece regras de uso; https://openai.com/brand/ descreve condições para a marca Codex. Não confirmei asset e condições adequadas para Orca ADE ou Manifest V3.
+**Aprendizado:** a licença de código ou de um arquivo visual não substitui a análise das regras de marca.
+**Limitações e pendências:** ícones novos não integrados; favicon, astro check, regressões, acessibilidade e licenças anteriores continuam pendentes. O build não comprova validação visual.
 ### MISSÃO 009.3 | Independent Review
 
 **Status:** Planejada. **Especialista:** SENTINEL. **Modelo recomendado:** Terra. **Effort recomendado:** Medium; execução e valores efetivos ainda não confirmados.

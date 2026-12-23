@@ -1,1 +1,1 @@
-export const lilacMetrics = { installs: 787, installsChange: '30,30%', weekly: 15, weeklyChange: '33,33%', brazil: '74%', usa: '26%', ptBr: '73%', ptPt: '18%', enUs: '9%', windows: '83%', otherSystems: '15%', period: '22/11/2026 – 21/12/2026' } as const;
+export const lilacMetrics = { installs: 787, installsChange: 30.30, weekly: 15, weeklyChange: 33.33, brazil: '74%', usa: '26%', ptBr: '73%', ptPt: '18%', enUs: '9%', windows: '83%', otherSystems: '15%', period: '22/11/2026 – 21/12/2026' } as const;
