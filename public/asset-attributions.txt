@@ -1,0 +1,52 @@
+Third-party asset notices
+
+HTML5 logo: W3C. Source: https://www.w3.org/html/logo/downloads/HTML5_Badge.svg
+License: CC BY 3.0. Attribution: https://www.w3.org/html/logo/faq.html
+
+Git logo: Jason Long. License: CC BY 3.0.
+Source: https://git-scm.com/community/logos
+
+Playwright logo: source file from the Microsoft Playwright.dev repository.
+Repository license: CC BY 4.0. The logo is used to identify a technology and
+does not indicate endorsement. Source: https://github.com/microsoft/playwright.dev/blob/main/static/img/playwright-logo.svg
+License: https://creativecommons.org/licenses/by/4.0/
+
+Orca ADE icon: source file from the Stably AI Orca repository. The repository
+LICENSE identifies MIT License and copyright Lovecast Inc. This icon was
+resized from 1024x1024 to 72x72 without changing its proportions.
+Source: https://github.com/stablyai/orca/blob/main/resources/build/icon.png
+License: https://github.com/stablyai/orca/blob/main/LICENSE
+
+MIT License
+
+Copyright (c) 2026 Lovecast Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Cypress: name displayed as text only. Cypress's terms state that trademarks
+may only be used publicly with its permission (section 2); no such permission
+was provided. Source: https://www.cypress.io/press-kit
+Terms: https://www.cypress.io/terms-of-use
+
+Tailwind CSS mark: official Tailwind CSS brand asset, displayed only to identify
+the technology. Tailwind Labs Inc. retains its trademark; this site does not
+imply affiliation or endorsement. Source: https://tailwindcss.com/brand
+
+OpenAI Codex: the provided community SVG is not included in the public site.
+OpenAI brand approval and a suitable theme variant were not confirmed.
