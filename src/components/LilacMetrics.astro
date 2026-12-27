@@ -1,7 +1,7 @@
 ---
 import { lilacMetrics as m } from '../data/lilacMetrics';
 const { pt, compact = false, detailsOnly = false } = Astro.props;
-const formatChange = (value: number) => new Intl.NumberFormat(pt ? 'pt-BR' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value) + '%';
+const formatChange = (value: number) => new Intl.NumberFormat(pt ? 'pt-BR' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: 'exceptZero' }).format(value) + '%';
 const distributions = [
   { title: pt ? 'Países' : 'Countries', items: [{ name: pt ? 'Brasil' : 'Brazil', value: m.brazil }, { name: pt ? 'Estados Unidos' : 'United States', value: m.usa }] },
   { title: pt ? 'Idiomas' : 'Languages', items: [{ name: pt ? 'Português brasileiro' : 'Brazilian Portuguese', value: m.ptBr }, { name: pt ? 'Português de Portugal' : 'European Portuguese', value: m.ptPt }, { name: pt ? 'Inglês dos Estados Unidos' : 'US English', value: m.enUs }] },
@@ -9,8 +9,8 @@ const distributions = [
 ];
 ---
 <dl class="lilac-metrics">
-  {!detailsOnly && <><div><dt>{pt ? 'Instalações reportadas' : 'Reported installs'}</dt><dd>{m.installs.toLocaleString(pt ? 'pt-BR' : 'en-US')}</dd><dd class="metric-detail">+{formatChange(m.installsChange)}</dd></div>
-  <div><dt>{pt ? 'Usuários semanais' : 'Weekly users'}</dt><dd>{m.weekly.toLocaleString(pt ? 'pt-BR' : 'en-US')}</dd><dd class="metric-detail">+{formatChange(m.weeklyChange)}</dd></div>
+  {!detailsOnly && <><div><dt>{pt ? 'Instalações reportadas' : 'Reported installs'}</dt><dd>{m.installs.toLocaleString(pt ? 'pt-BR' : 'en-US')}</dd><dd class="metric-detail">{formatChange(m.installsChange)}</dd></div>
+  <div><dt>{pt ? 'Usuários semanais' : 'Weekly users'}</dt><dd>{m.weekly.toLocaleString(pt ? 'pt-BR' : 'en-US')}</dd><dd class="metric-detail">{formatChange(m.weeklyChange)}</dd></div>
   </>}{!compact && <><div><dt>{pt ? 'Países' : 'Countries'}</dt><dd>{m.brazil} / {m.usa}</dd><dd class="metric-detail">{pt ? 'Brasil / Estados Unidos' : 'Brazil / United States'}</dd></div>
   <div><dt>{pt ? 'Idiomas' : 'Languages'}</dt><dd>{m.ptBr} / {m.ptPt} / {m.enUs}</dd><dd class="metric-detail"><abbr title={pt ? 'Português brasileiro' : 'Brazilian Portuguese'}>PT-BR</abbr> / <abbr title={pt ? 'Português de Portugal' : 'European Portuguese'}>PT-PT</abbr> / <abbr title={pt ? 'Inglês dos Estados Unidos' : 'US English'}>EN-US</abbr></dd></div>
   <div><dt>{pt ? 'Sistemas' : 'Systems'}</dt><dd>{m.windows} / {m.otherSystems}</dd><dd class="metric-detail">{pt ? 'Windows / Outros' : 'Windows / Other'}</dd></div>
