@@ -231,13 +231,14 @@ Evoluo um portfólio estático em Astro e TypeScript, CSS nativo, PT-BR/EN, tema
 **Resultado:** a causa era a ausência de `darkIcon` no catálogo; o log técnico registra o diagnóstico e a correção.
 
 ### MISSÃO 009.3 | Independent Review
-**Status:** Planejada, após preparação das evidências e pendências de assets.
-**Execução:** SENTINEL; Terra/Medium recomendados; efetivos não aplicáveis.
-**Objetivo:** revisar independentemente Tech Stack, badges, métricas e documentação.
-- [ ] Preparar escopo, estado Git, evidências e condições dos assets.
-- [ ] Revisar implementação, acessibilidade e regressões em leitura.
-- [ ] Registrar parecer antes do aceite final.
-**Resultado esperado:** separar revisão técnica de inspeção humana; não ampliar escopo sem aprovação.
+**Status:** Revisão estática concluída; validações complementares pendentes.
+**Execução:** SENTINEL; `gpt-6.1-terra`/Medium solicitados; modelo e effort efetivos não confirmados. Commit revisado: `cc638dee`.
+**Objetivo:** revisar independentemente a implementação acumulada das missões 008–009.2.8.
+- [x] Registrei o parecer **APPROVED WITH NOTES**, limitado à revisão estática.
+- [x] Documentei QA-005 (MEDIUM) e QA-006 (LOW) no Development Log.
+- [x] `git diff --check` passou na revisão.
+- [ ] Executar build, testes de navegador e validações complementares; verificar visualmente a variante `darkIcon` explícita.
+**Resultado:** a revisão estática não substitui validação funcional; QA-005 e QA-006 permanecem pendentes de correção.
 
 ## Backlog técnico central
 
@@ -248,7 +249,7 @@ Evoluo um portfólio estático em Astro e TypeScript, CSS nativo, PT-BR/EN, tema
 - [ ] Confirmar tema do sistema e precedência manual (QA-002).
 - [ ] Verificar possível listener de idioma duplicado em navegação repetida (nota 007.2).
 - [ ] Testar teclado, foco, leitores de tela, movimento reduzido, temas, idiomas e regressões.
-- [ ] Concluir revisões independentes planejadas.
+- [ ] Concluir validações complementares da revisão 009.3; a revisão estática não incluiu build nem testes de navegador.
 - [ ] Avaliar otimização de imagens com ferramenta e comparação visual.
 
 ### Conteúdo e métricas
