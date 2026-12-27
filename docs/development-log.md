@@ -2,19 +2,19 @@
 
 Este registro preserva decisões técnicas, diagnósticos e aprendizados. O [roadmap](roadmap.md) é a fonte de status e pendências; [asset-credits.md](asset-credits.md) concentra procedência e condições conhecidas.
 
-## MISSÕES 000–004 | Fundação
+## MISSÕES 000 a 004 | Fundação
 - 000 preservou a versão anterior como registro da evolução.
 - 001 definiu Astro, TypeScript, geração estática, CSS nativo, Markdown, PT-BR/EN, temas e visual editorial mobile-first.
 - 002 organizou sete projetos e estabeleceu LilacKeys como estudo de caso.
 - 003 criou layouts/coleções reutilizáveis, cinco rotas localizadas, Home e páginas de projetos; o registro informa build e primeira inspeção visual.
 - 004 refinou tipografia, espaçamento e transições ClientRouter. Em 005, prefers-reduced-motion ativo no dispositivo explicou animações ausentes; mantive o suporte.
 
-## MISSÕES 005–006 | DOM, navegação e tema
+## MISSÕES 005 a 006 | DOM, navegação e tema
 Em 005 investiguei transições, keyframes, View Transitions, Console e estilos calculados. Habilitar efeitos no sistema confirmou a causa ambiental e preservou acessibilidade.
 
 Em 006, o ClientRouter substituía DOM e invalidava referências do controle de tema. Centralizei gerenciamento, usei Event Delegation, preservei estado em astro:before-swap e escolha manual em localStorage e registrei proteção contra listeners duplicados. Build e validação humana foram relatados para esse fluxo, mas não comprovam regressões posteriores de query, fragmento e idioma.
 
-## MISSÕES 007–007.2 | QA-001 a QA-004
+## MISSÕES 007 a 007.2 | QA-001 a QA-004
 A revisão de 007 não reportou achados críticos ou altos:
 - QA-001: possível perda de query e fragmento ao trocar idioma.
 - QA-002: falta de sincronização da preferência do sistema em sessão ativa.
@@ -28,20 +28,20 @@ A revisão 007.2 foi APPROVED WITH NOTES. Não encontrou bloqueio funcional est�
 ## MISSÃO 008 | Showcase e métricas LilacKeys
 Implementei showcase, capturas, dados tipados, expansão localizada e lightbox. O autor confirmou inspeção mobile e desktop; teclado, foco, animação, navegação e revisão independente permaneceram pendentes.
 
-Capturas do painel fornecidas pelo autor cobrem 22/11/2026–21/12/2026 e reportam 787 instalações e 15 usuários semanais. A definição exata de instalações e a avaliação de cinco estrelas não foram confirmadas. A arte de métricas é uma representação gráfica, não captura do painel. A configuração da macro BV foi contextualizada sem alegar execução externa comprovada. Imagens originais foram mantidas; otimização requer ferramenta e comparação visual.
+Capturas do painel fornecidas pelo autor cobrem 22/11/2026 a 21/12/2026 e reportam 787 instalações e 15 usuários semanais. A definição exata de instalações e a avaliação de cinco estrelas não foram confirmadas. A arte de métricas é uma representação gráfica, não captura do painel. A configuração da macro BV foi contextualizada sem alegar execução externa comprovada. Imagens originais foram mantidas; otimização requer ferramenta e comparação visual.
 
-## MISSÕES 009–009.2.4 | Tech Stack e disclosure
+## MISSÕES 009 a 009.2.4 | Tech Stack e disclosure
 009 criou dados tipados e componente Tech Stack; após bloqueio de sandbox, a implementação foi retomada. 009.1 ajustou categorias/legibilidade, removeu QA Quest como tecnologia e foi retomada após bloqueio de escrita da sandbox. 009.2 centralizou tecnologias e criou TechnologyBadge sem duplicar classificação contextual. Projetos referenciam tecnologias documentadas pelo catálogo, aplicando Single Source of Truth.
 
 009.2.1 organizou métricas em label, value e description. 009.2.2 reduziu densidade inicial com details/summary e manteve o case detalhado, aplicando Progressive Disclosure.
 
-009.2.3 padronizou seta e criou sete barras em escala 0–100% para países, idiomas e sistemas. Valores permaneceram em texto e barras decorativas; 83% + 15% não foi normalizado, e 2% ficou sem atribuição. O autor aprovou visualmente as barras.
+009.2.3 padronizou seta e criou sete barras em escala 0 a 100% para países, idiomas e sistemas. Valores permaneceram em texto e barras decorativas; 83% + 15% não foi normalizado, e 2% ficou sem atribuição. O autor aprovou visualmente as barras.
 
 009.2.4 corrigiu stretch dos badges por alinhamento baseado no conteúdo e colunas consistentes, sem alturas fixas. Variações numéricas passaram a usar Intl.NumberFormat durante geração estática, duas casas decimais e convenção do idioma. O autor aprovou badges em desktop, PT-BR e Light Mode; isso não cobre mobile, EN ou Dark Mode.
 
 Nas decisões de layout das missões de refinamento, Grid, Flexbox e Subgrid foram considerados para composição responsiva. O que o registro confirma para 009.2.4 é alinhamento flex e colunas consistentes; não afirmo que Subgrid tenha sido adotado.
 
-## MISSÕES 009.2.5–009.2.6 | Assets
+## MISSÕES 009.2.5 a 009.2.6 | Assets
 NEXUS identificou referências para HTML5, Playwright, Cypress, Tailwind CSS, Orca ADE, OpenAI Codex e Manifest V3. O autor baixou seis arquivos manualmente depois; não atribuo a obtenção ao NEXUS. Manifest V3 permaneceu textual por representar uma versão de especificação.
 
 Na primeira execução da 009.2.6, FORGE validou parcialmente os seis arquivos e integrou apenas HTML5, com crédito público W3C. As demais integrações e a otimização de Orca ficaram pendentes. Na retomada final, integrei Playwright e Tailwind CSS no catálogo compartilhado. Cypress permanece apenas como texto: os termos oficiais dizem que a marca só pode ser usada publicamente com permissão, que não foi fornecida; mantive as duas variantes originais em `assets-staging`, fora da distribuição pública. Acrescentei suporte opcional a darkIcon usando `:root[data-theme="dark"]`, o seletor que o tema manual já controla; sem listeners adicionais. Orca ADE foi redimensionado com System.Drawing de 1024 × 1024 (361.480 bytes) para 72 × 72 (3.951 bytes), mantendo o PNG de origem intacto. O catálogo usa a imagem redimensionada e os avisos públicos incluem crédito/licença do repositório.
@@ -59,6 +59,72 @@ PULSE identificou que `TechnologyBadge.astro` renderizava a variante escura some
 ## MISSÃO 009.3 | Independent Review
 SENTINEL revisou estaticamente o commit `cc638dee` e emitiu **APPROVED WITH NOTES**. O modelo `gpt-6.1-terra` e effort `Medium` foram solicitados; os valores efetivos não foram confirmados. `git diff --check` passou durante a revisão. Não houve build nem testes em navegador nesta etapa; validações complementares permanecem pendentes.
 
-- **QA-005 | MEDIUM — descrição bilíngue do ATLAS:** `src/content/projects/atlas.md:5-6` ainda afirma em PT-BR e EN que a delegação nativa fora do laboratório não foi validada. O roadmap registra delegações a especialistas no Portfolio. Recomendo atualizar os dois textos com afirmações proporcionais às evidências e conferir a equivalência bilíngue.
-- **QA-006 | LOW — sinal das variações:** `src/components/LilacMetrics.astro:12-13` prefixa `+` incondicionalmente. Os dados atuais são positivos e aparecem corretamente; um valor negativo poderia resultar em `+-...%`, e zero aparece com sinal positivo. Recomendo derivar o sinal do valor e validar casos positivo, negativo e zero.
+- **QA-005 | MEDIUM : descrição bilíngue do ATLAS:** `src/content/projects/atlas.md:5-6` ainda afirma em PT-BR e EN que a delegação nativa fora do laboratório não foi validada. O roadmap registra delegações a especialistas no Portfolio. Recomendo atualizar os dois textos com afirmações proporcionais às evidências e conferir a equivalência bilíngue.
+- **QA-006 | LOW : sinal das variações:** `src/components/LilacMetrics.astro:12-13` prefixa `+` incondicionalmente. Os dados atuais são positivos e aparecem corretamente; um valor negativo poderia resultar em `+-...%`, e zero aparece com sinal positivo. Recomendo derivar o sinal do valor e validar casos positivo, negativo e zero.
 - A variante explícita `darkIcon` não foi validada visualmente. O parecer técnico não equivale a validação humana integral nem a aprovação jurídica de assets.
+
+## MISSÃO 009.4 | Revisão editorial e correções QA-005/006
+
+Revisei a apresentação pública PT-BR/EN e ajustei hero, apresentação, metadados, títulos e rótulos de seções, contatos, descrições dos sete projetos e narrativa do estudo de caso LilacKeys. O texto apresenta suporte técnico, estudos de desenvolvimento, projetos e aprendizado prático; IA aparece como ferramenta de apoio e área de interesse, sem afirmar especialização. Preservei links, layout, stack, dados do produto e ressalvas existentes. O hero passou a usar `Construindo software. / Aprendendo na prática.` e `Building software. / Learning by doing.`.
+
+QA-005 atualizou `src/content/projects/atlas.md`: a descrição registra que o portfólio já usa delegação nativa do Orca sob supervisão humana. A evidência é a delegação nativa desta tarefa editorial ao perfil SCRIBE para este mesmo portfólio, com coordenação humana; a revisão independente da implementação permanece pendente.
+
+QA-006 atualizou `LilacMetrics.astro` para `Intl.NumberFormat` com duas casas e `signDisplay: 'exceptZero'`. Removi o `+` aplicado manualmente. Antes, um negativo poderia ser exibido como `+-12,50%` ou `+-12.50%`, e zero recebia `+`; depois, o formatador produz sinais coerentes com o valor. A validação isolada produziu `+30,30%`, `+33,33%`, `0,00%` e `-12,50%` em `pt-BR`; em `en-US`, `+30.30%`, `+33.33%`, `0.00%` e `-12.50%`. Os dados reais não foram alterados.
+
+`npm run build` concluiu em saída estática e gerou `/`, `/pt-br/`, `/en/`, `/pt-br/lilackeys/` e `/en/lilackeys/`. Isso confirma geração das cinco rotas, mas não substitui inspeção visual ou teste de interação em navegador real, que não foram executados nesta missão. `git diff --check` passou. Registrei a revisão independente SENTINEL e seus limites na Missão 009.5.
+
+## MISSÃO 009.4.1 | Decisão editorial do autor
+
+Nesta continuação, mantive os títulos escolhidos pelo autor: `Gosto de tecnologia. / E de fazer as coisas funcionarem.` em PT-BR e `I like technology. / And making things work.` em EN. Atualizei os parágrafos para `Trabalho com suporte técnico e estudo desenvolvimento de software. Aqui compartilho meus projetos, experimentos e o que aprendo ao longo do caminho.` e `I work in technical support and study software development. Here, I share my projects, experiments, and what I learn along the way.`
+
+Investiguei a largura do título, os ancestrais, a tipografia e os breakpoints. O `main` limita o conteúdo a 1120px, e o `h1` tinha `max-width: 100%`, mantendo o limite do ancestral. Com a fonte em 5rem, o trecho PT media 1140px em 1920px e quebrava em duas linhas; em 1440px media 1108px e cabia. Acrescentei a classe `hero-title` e, a partir de 1456px, apliquei apenas ao título `width: max-content` e `max-width: none`; o parágrafo continua com largura máxima de 620px. Não alterei fontes, cores, temas nem breakpoints de outros componentes.
+
+Executei `npm run build`; foram geradas `/`, `/pt-br/`, `/en/`, `/pt-br/lilackeys/` e `/en/lilackeys/`, e confirmei os títulos e apresentações no HTML. `git diff --check` passou. Usei Edge headless com CDP para conferir geometria, linhas, overflow e cor de destaque nos dois idiomas e temas em 360, 390, 768, 1024, 1280, 1440 e 1920px, mais 1455, 1456, 1480 e 1599px. Não houve overflow horizontal; os títulos PT e EN caberam em uma linha a partir de 768px, enquanto em 360 e 390px mantiveram quebras naturais. A cor lilás permaneceu correta em Dark e Light Mode. Essa medição não equivale a inspeção visual manual.
+
+## MISSÃO 009.5 | Revisão independente SENTINEL
+
+Registrei o parecer **CHANGES REQUESTED** do SENTINEL (`gpt-6.1-terra`, esforço `medium`) sobre o estado em `main`, commit `f76482d`. QA-005 está **RESOLVED** quanto à descrição bilíngue do ATLAS e ao uso demonstrado de delegação nativa do Orca sob supervisão humana. Na Missão 009.6 consultei os registros Orca: `task_f485102d6d3d` descreve o handoff editorial atribuído a SCRIBE; `task_9ad1f7e01719` registra a implementação por FORGE via delegação nativa Codex, com `gpt-6-luna`/Low reportados. A divergência era de escopo: os registros tratam de etapas diferentes. O primeiro registro solicitava `gpt-6-luna`/Medium, mas não confirma os valores efetivos.
+
+QA-006 está **RESOLVED**: o teste Node registrado cobriu `+30,30%`, `+33,33%`, `-12,50%` e `0,00%` em PT, além de `+30.30%`, `+33.33%`, `-12.50%` e `0.00%` em EN; os dados não mudaram. A revisão confirmou o texto do hero e, apenas por inspeção estática, a regra CSS desde 1456px; o parágrafo mantém `max-width: 620px`. Não executei Edge nesta revisão. A matriz de navegador, zoom, interações, aparência da variante explícita `darkIcon` e comportamento do listener após navegações com `ClientRouter` seguem sem validação atual; a aprovação visual humana cobre apenas o hero desktop light em PT e EN.
+
+O build executado gerou `/`, `/pt-br/`, `/en/`, `/pt-br/lilackeys/` e `/en/lilackeys/`; `git diff --check` passou. Na revisão 009.5 os sete arquivos de `assets-staging` estavam rastreados pelo Git e ausentes de `dist`; o estado posterior do autor é descrito na Missão 009.6.
+
+## MISSÃO 009.6 | Evidências de histórico, assets e navegador
+
+Consultei os registros Orca da Missão 009.4. O `task_f485102d6d3d` registra o handoff editorial atribuído ao perfil SCRIBE. O `task_9ad1f7e01719` registra a implementação atribuída ao perfil FORGE por delegação nativa do Codex, com `gpt-6-luna`/Low reportados. Portanto, a entrada anterior sobre SCRIBE descrevia o handoff editorial, enquanto o roadmap descrevia a implementação; ajustei o roadmap para separar as etapas. O registro de SCRIBE solicitava `gpt-6-luna`/Medium, mas não contém confirmação dos valores efetivos.
+
+As deleções de sete arquivos de `assets-staging/tech-stack` já estavam staged pelo autor no início desta missão; não alterei o índice nem os arquivos. Os arquivos continuam fisicamente presentes, `git ls-files -- assets-staging` retorna vazio e `git check-ignore` aponta para `.gitignore:21`. O HEAD `f76482d` ainda contém os sete arquivos. Não encontrei referências de aplicação a `assets-staging`; o catálogo aponta para 13 arquivos em `public/images/tech-stack`, todos presentes na cópia existente em `dist`, sem diretório staging. Os paths e avisos públicos foram conferidos em `src/data/technologies.ts` e `public/asset-attributions.txt`. `docs/asset-credits.md` não foi editado; ainda descreve os arquivos staging como mantidos, então deve ser reavaliado antes de qualquer commit que confirme as deleções staged.
+
+O registro Orca da Missão 009.4.1 (`task_61c98cc878bb`) relata Edge Headless com CDP e 44 combinações de viewport/idioma/tema, além de medidas de geometria, linhas, overflow e cor. O material acessível não inclui comando, executável efetivamente usado, caminho/permissão de perfil gravável, inicialização do servidor ou procedimento de inspeção. Um relatório anterior identificou Edge instalado em `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`, sem provar que essa foi a cópia usada na 009.4.1. Não iniciei navegador nesta missão porque não há perfil gravável autorizado documentado e não criei um. A reprodução desse teste segue pendente.
+
+Executei `git diff --check`; passou com avisos de conversão LF/CRLF. Mantive as sete deleções staged, `.gitignore` e todas as outras alterações locais como estavam. Não executei build nem alterei aplicação, assets ou configurações.
+
+### Revisão independente SENTINEL
+
+Registrei o parecer **BLOCKED** para aceitação integral por cobertura incompleta. SENTINEL fez inspeção estática de `assets-staging`, dos 13 assets públicos e da cópia existente em `dist`, além do fallback CSS e de `Intl.NumberFormat` com `signDisplay: 'exceptZero'`. Não executou o build, não iniciou navegador e não releu os registros originais; portanto, não atribuo esses checks nem validação do Edge ao SENTINEL.
+
+QA-005 e QA-006 não apresentaram evidência de regressão nessa inspeção, mas não foram revalidados integralmente. Nenhum novo defeito funcional foi confirmado. O worker de validação executou `npm run build`, gerou as cinco rotas e passou `git diff --check`; os resultados do build pertencem a esse worker.
+
+Continuam pendentes Edge, zoom, interações, variante explícita `darkIcon`, listeners e demais validações; condições de uso de Cypress/OpenAI; favicon, `astro check` e métricas. Preservei as sete deleções staged, `.gitignore` e as outras alterações locais. Registrei que o parecer bloqueia aceitação integral até a cobertura pendente ser resolvida.
+
+## MISSÃO 009.6.1 | Implementação inicial da troca de idioma
+
+Implementei a primeira lógica de preservação de fragmentos durante a troca de idioma em Layout.astro. A lógica considerava a visibilidade do alvo; quando um fragmento válido ficava fora da viewport, removia o fragmento do destino e chamava replaceState na entrada atual antes da navegação. Não há registro de testes manuais de voltar e avançar com hash e query, nova aba, foco ou tema nesta implementação.
+
+## MISSÃO 009.7 | Revisão inicial da troca de idioma
+
+Registrei a reprovação inicial do SENTINEL sobre a implementação 009.6.1. O achado MEDIUM em Layout.astro:118-131 aponta que remover fragmentos válidos fora da viewport via replaceState altera a entrada atual de histórico antes da troca. O risco MEDIUM adicional em Layout.astro:109-145 cobre Ctrl ou Cmd + clique e clique cancelado. Não registro esses dois fluxos como falhas reproduzidas, pois não foram testados manualmente.
+
+O autor relata 14 verificações humanas e um vídeo. A evidência cobre somente o hero desktop em Light Mode em PT e EN, com troca de idioma sem salto. Não amplio a aprovação para outros tamanhos, temas, páginas, controles ou estados de histórico.
+
+FORGE relatou teste headless e uma aproximação de 640 pixels CSS com DPR 2, que não é zoom real de 200 por cento. A tentativa com ponteiro falhou com InvalidStateError porque o documento estava oculto. A hipótese sobre hash anterior não foi confirmada. Não atribuo sucesso a esses testes.
+
+Preservo o histórico operacional do Orca: a execução ctx_42651baa9740 terminou como failed settled, liveness exited e terminal released. Para evitar duplicação, uma revisão nativa repetida foi interrompida. O perfil gpt-6.1-terra/Medium foi confirmado, sem achados adicionais nessa execução. Esse resultado operacional não altera a reprovação funcional inicial do SENTINEL.
+
+## MISSÃO 009.7.1 | Correção e revisão focalizada subsequente
+
+Na rodada de correção, FORGE com gpt-6.1-terra/Medium alterou Layout.astro para preservar fragmentos quando há um ID ou uma âncora correspondente, sem decidir pela visibilidade do alvo. A alteração deixou de chamar replaceState na entrada atual antes da troca de idioma.
+
+FORGE reportou npm run build e git diff --check e git diff --cached --check aprovados. No Edge, FORGE reportou casos PT e EN com fragmento válido fora da viewport, fragmento inexistente, Ctrl e clique do meio, query e cancelamento. Esta rodada não cobriu voltar e avançar, Cmd no macOS, Alt-download, tema claro, páginas de case ou CTA.
+
+SENTINEL revisou a correção na rodada 1/2 e emitiu APPROVED WITH NOTES, sem defeito confirmado. Registrou risco baixo para fragmentos especiais ou de texto e estado residual se a navegação falhar. Os testes relatados por FORGE ainda não foram validados independentemente por SENTINEL, portanto não descrevo cobertura completa nem aceitação humana ampla.

@@ -1,266 +1,112 @@
-# Portfolio | Development Roadmap
+# Portfolio | Roadmap
 
-Este documento acompanha minhas missões, resultados verificáveis e pendências, separando implementação, validação técnica, inspeção humana e revisão independente.
+Acompanho estado, entregas e releases planejadas. Distingo implementação, checks técnicos, revisão independente e validação humana.
 
-## Documentos do projeto
-- [README](../README.md): apresentação e execução.
-- [Roadmap](roadmap.md): planejamento e estado das missões.
-- [Development Log](development-log.md): decisões, diagnósticos e aprendizados.
-- [Créditos de assets](asset-credits.md): fontes, licenças e atribuições.
+## Direção do projeto
 
-## Direção atual
-Evoluo um portfólio estático em Astro e TypeScript, CSS nativo, PT-BR/EN, temas claro/escuro e suporte a movimento reduzido. Priorizo apresentação de projetos, documentação de assets e validação sem confundir build com inspeção visual.
+Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo equivalente em PT-BR e EN, temas claro e escuro e suporte a movimento reduzido. Mantenho fatos profissionais verificáveis, preservo a versão anterior e não uso build como prova de interação ou aprovação visual.
+
+## Documentação
+
+- [README](../README.md): apresentação, estrutura e execução do projeto.
+- [Roadmap](roadmap.md): estado, entregas, releases, histórico e backlog.
+- [Development Log](development-log.md): especialistas, modelos, diagnósticos, testes, resultados e limites por missão.
+- [Créditos de assets](asset-credits.md): fontes, atribuições e condições de uso.
+
+## Estado atual
+
+- A Missão 009.6 continua historicamente **BLOCKED** para aceitação integral por cobertura incompleta.
+- A implementação 009.6.1 foi revisada em 009.7. A primeira revisão reprovou o tratamento de fragmentos e de cliques especiais. A correção 009.7.1 recebeu **APPROVED WITH NOTES** na rodada 1/2, sem defeito confirmado.
+- A correção 009.7.1 preserva fragmentos por existência de ID ou âncora, sem condicionar à visibilidade nem chamar replaceState na entrada atual. FORGE relatou checks e casos de navegador; esses testes ainda não foram validados independentemente.
+- O autor relata 14 verificações humanas e um vídeo. A aprovação descrita limita-se ao hero desktop Light Mode em PT e EN e à troca de idioma sem salto nessa condição.
+- O teste FORGE com 640 pixels CSS e DPR 2 foi uma aproximação, não zoom real de 200 por cento. A tentativa de ponteiro falhou com InvalidStateError em documento oculto. A hipótese sobre hash anterior não foi confirmada.
+- O worker de validação relatou build com cinco rotas e git diff --check aprovado. FORGE também relatou os checks da 009.7.1. SENTINEL não executou esses builds nem validou os testes independentemente.
+- O catálogo em src/data/technologies.ts contém 15 tecnologias e 13 entradas com ícone. Cypress e OpenAI Codex permanecem textuais até resolver condições de marca e créditos. As deleções dos sete assets-staging permanecem staged e as cópias locais ainda existem.
+- As métricas reportadas para 22/11/2026 a 21/12/2026 incluem 787 instalações e 15 usuários semanais. A definição de instalações e as avaliações do produto seguem sem confirmação. Na distribuição de sistemas, 83 por cento e 15 por cento permanecem como reportados, com 2 por cento sem atribuição confirmada.
+- O autor já cadastrou LinkedIn. Vercel ainda não está configurada. Não houve publicação ou release.
+
+## Próximas entregas
+
+- **010 Professional & Academic Timeline**. Status: planejada. Execução: não iniciada. Objetivo: apresentar uma linha do tempo profissional e acadêmica somente com fatos verificáveis.
+- **Vercel Preview**. Status: planejada. Execução: Vercel ainda não configurada. Objetivo: preparar uma prévia, sem publicar nesta etapa documental.
+- **Favicon e validação publicada**. Status: pendentes. Execução: não iniciada nesta etapa. Objetivo: verificar o favicon, validar uma publicação futura e registrar evidência antes de propor a primeira release pública.
+- **011 Engineering Notes**. Status: futura proposta. Execução: não iniciada. Objetivo: definir um espaço para notas de engenharia e novos conteúdos.
+
+## Releases
+
+| Versão proposta | Conteúdo | Status |
+| --- | --- | --- |
+| v0.1.0 Initial Preview | Prévia inicial do portfólio | Proposta, não publicada. Depende de configurar a Vercel e validar a prévia. |
+| v1.0.0 Initial Public Release | Primeira release pública | Proposta, não publicada. Depende de validação publicada e decisão do autor. |
+| v1.1.0 Engineering Notes | Engineering Notes e novos conteúdos | Proposta futura, não publicada e sem início de implementação. |
 
 ## Histórico de missões
 
-### MISSÃO 000 | Project Initialization
-**Status:** Concluída.
-**Execução:** autor; modelo/effort não aplicáveis.
-**Objetivo:** preparar o ambiente do novo portfólio.
-- [x] Inicializei repositório Git em main e README.
-- [x] Abri o projeto no Orca ADE e registrei o commit inicial.
-- [x] Preservei a publicação anterior como registro da evolução.
-**Resultado:** iniciei nova versão preservando a publicação anterior.
+| Missão | Entrega | Status |
+| --- | --- | --- |
+| 000 Project Initialization | Novo portfólio e preservação da publicação anterior | Concluída. |
+| 001 Discovery | Escopo, stack, conteúdo e direção visual | Concluída; efetivos não registrados. |
+| 002 Content & Briefing | Projetos, narrativa, ATLAS e métricas | Concluída; efetivos não registrados. |
+| 003 Project Foundation | Base Astro, coleções, rotas e tema | Implementação e primeira inspeção visual relatadas. |
+| 004 Visual Refinement | Identidade, navegação e movimento | Implementação registrada; diagnóstico encaminhado. |
+| 005 Motion Troubleshooting | Diagnóstico de animações e preferência do sistema | Causa ambiental identificada e validação relatada. |
+| 006 Theme Lifecycle Fix | Persistência e ciclo de tema no ClientRouter | Correção e validação humana relatadas. |
+| 007 Foundation Review | QA-001 a QA-004 | Revisão inicial sem achados críticos ou altos. |
+| 007.1 Foundation Corrections | Rotas, query, fragmento, tema e destino de case | Implementação registrada; testes humanos pendentes. |
+| 007.2 Targeted Review | Correções de QA-001 a QA-004 | **APPROVED WITH NOTES**; validações humanas pendentes. |
+| 008 Project Showcase | LilacKeys, capturas, expansão e métricas | Implementação e inspeção mobile/desktop relatadas pelo autor. |
+| 009 Tech Stack | Catálogo tipado e componente reutilizável | Implementação; inspeção e revisão pendentes. |
+| 009.1 Tech Stack Refinement | Categorias, nomes e legibilidade | Refinamentos implementados; inspeção e revisão pendentes. |
+| 009.2 Tech Stack Final Polish | Ícones, nomes e documentação | Parcial; condições de marca e validações pendentes. |
+| 009.2.1 Final Corrections | Métricas, marca e documentação | Parcial; validação humana ampla e condições de marca pendentes. |
+| 009.2.2 Project Showcase & Component Reusability | Densidade e badges reutilizáveis | Implementação registrada; inspeção e revisão pendentes. |
+| 009.2.3 Disclosure & Metrics Refinement | Disclosure e barras em escala 0 a 100 por cento | Implementação concluída; aprovação de barras relatada pelo autor. |
+| 009.2.4 Technology Badges & Localization | Alinhamento e percentuais localizados | Parcial; aprovação visual limitada a desktop, PT-BR e Light Mode. |
+| 009.2.5 Technology Asset Discovery | Fontes, marcas e condições de assets | Investigação concluída; condições de uso pendentes. |
+| 009.2.6 Local Technology Asset Integration | Assets elegíveis, badges e imagem Orca ADE | Integração técnica concluída; inspeção humana e revisão pendentes. |
+| 009.2.7 Documentation Refactoring | Roadmap, histórico e créditos | Refatoração documental concluída; aceite humano pendente. |
+| 009.2.8 Theme-Aware Icon Regression Fix | Fallback de ícones em Dark Mode | Correção implementada; inspeção visual humana pendente. |
+| 009.3 Independent Review | Implementação acumulada de 008 a 009.2.8 | **APPROVED WITH NOTES**, limitada à revisão estática. |
+| 009.4 Editorial & QA Corrections | Conteúdo bilíngue, QA-005 e QA-006 | Implementada; QA-005/006 registrados como resolvidos. |
+| 009.4.1 Decisão editorial do autor | Texto do hero e largura a partir de 1456 pixels | Concluída conforme relato FORGE; inspeção visual manual não realizada. |
+| 009.5 Revisão independente SENTINEL | Conteúdo, build, assets e limites de inspeção | **CHANGES REQUESTED**. |
+| 009.6 Evidências de histórico, assets e navegador | Histórico, estado de assets, build e método Edge reportado | **BLOCKED** para aceitação integral por cobertura incompleta; parecer histórico preservado. |
+| 009.6.1 Implementação de troca de idioma | Primeira implementação do tratamento de fragmentos | Implementação registrada; revisão subsequente em 009.7 reprovou a lógica de fragmentos. |
+| 009.7 Revisão da troca de idioma | Revisão da implementação 009.6.1 | Executada; reprovação inicial preservada e seguida pela correção 009.7.1. |
+| 009.7.1 Correção e revisão focalizada | Correção FORGE e revisão SENTINEL da navegação | **APPROVED WITH NOTES**, rodada 1/2; casos reportados ainda não validados independentemente. |
 
-### MISSÃO 001 | Discovery
-**Status:** Concluída.
-**Execução:** planejamento ATLAS; efetivos não registrados.
-**Objetivo:** definir posicionamento, escopo, stack e direção visual.
-- [x] Defini arquitetura de informação, projetos e escopo.
-- [x] Escolhi Astro, TypeScript, geração estática, CSS nativo e Markdown.
-- [x] Defini PT-BR/EN, temas, mobile-first e visual editorial.
-**Resultado:** estabeleci base enxuta alinhada à minha trajetória.
+A evidência detalhada, a autoria, os modelos, os diagnósticos, os testes e seus limites estão no [Development Log](development-log.md). A execução de uma missão não implica publicação.
 
-### MISSÃO 002 | Content & Briefing
-**Status:** Concluída.
-**Execução:** planejamento ATLAS; efetivos não registrados.
-**Objetivo:** organizar projetos e narrativa.
-- [x] Consultei projetos e identifiquei tecnologias documentadas.
-- [x] Defini hierarquia dos sete projetos e LilacKeys como estudo de caso.
-- [x] Planejei coleções, apresentação ATLAS e critérios de métricas.
-**Resultado:** diferenciei etapas de aprendizado de experiência consolidada.
+## Backlog
 
-### MISSÃO 003 | Project Foundation
-**Status:** Implementação e primeira inspeção visual registradas.
-**Execução:** FORGE; efetivos não confirmados.
-**Objetivo:** construir a primeira versão funcional.
-- [x] Estruturei Astro, TypeScript, layouts, coleções e cinco rotas.
-- [x] Implementei Home, sete projetos, estudo de caso e temas.
-- [x] Registrei build e primeira inspeção visual.
-**Resultado:** estabeleci a fundação reutilizável e a primeira delegação nativa fora do laboratório ATLAS.
+### Navegação e acessibilidade
+- [ ] Validar independentemente os casos de 009.7.1, inclusive hash válido fora da viewport, hash inexistente, Ctrl ou clique do meio, query e cancelamento.
+- [ ] Testar voltar e avançar com hash e query antes e depois da troca de idioma.
+- [ ] Testar Cmd no macOS, Alt-download, nova aba, tema claro, páginas de case e CTA.
+- [ ] Investigar o risco residual de fragmentos especiais ou de texto e o estado se a navegação falhar.
+- [ ] Verificar foco, tema e posição depois da navegação e testar listeners em transições ClientRouter repetidas.
+- [ ] Validar teclado, leitores de tela, movimento reduzido, PT-BR, EN e ambos os temas.
+- [ ] Inspecionar visualmente darkIcon explícito e o fallback em ambos os temas.
+- [ ] Distinguir zoom real de 200 por cento de aproximações de CSS viewport e DPR.
 
-### MISSÃO 004 | Visual Refinement
-**Status:** Implementação registrada; animações encaminhadas para diagnóstico.
-**Execução:** FORGE; efetivos não confirmados.
-**Objetivo:** refinar identidade e navegação.
-- [x] Ajustei tipografia, espaçamento, controles e microinterações.
-- [x] Acrescentei transições ClientRouter e rolagem suave.
-- [x] Preservei prefers-reduced-motion.
-**Resultado:** o diagnóstico separou preferência de acessibilidade de falha de código.
+### Qualidade, conteúdo e métricas
+- [ ] Resolver o bloqueio de astro check e registrar a validação de tipos sem instalar ou mudar dependências sem autorização.
+- [ ] Investigar o favicon.ico HTTP 404.
+- [ ] Confirmar a definição das 787 instalações, as avaliações do LilacKeys e os 2 por cento sem atribuição de sistemas.
+- [ ] Atualizar capturas somente com evidência e autorização.
 
-### MISSÃO 005 | Motion Troubleshooting
-**Status:** Diagnóstico e validação registrados.
-**Execução:** PULSE; efetivos não confirmados.
-**Objetivo:** explicar animações ausentes.
-- [x] Investiguei transições, keyframes, ClientRouter e Console.
-- [x] Identifiquei prefers-reduced-motion ativo no dispositivo.
-- [x] Confirmei animações após habilitar efeitos no sistema.
-**Resultado:** mantive o suporte à preferência e evitei alterar código sem necessidade.
+### Assets, créditos e publicação
+- [ ] Confirmar as condições de uso e créditos dos ícones comunitários, Cypress e OpenAI Codex.
+- [ ] Reavaliar os créditos de assets-staging antes de confirmar em commit as sete deleções staged.
+- [ ] Verificar referências externas em SVGs, paths, contraste, temas e responsividade antes de publicação.
+- [ ] Configurar a Vercel e validar uma prévia antes de propor uma publicação.
 
-### MISSÃO 006 | Theme Lifecycle Fix
-**Status:** Correção validada por inspeção humana registrada.
-**Execução:** FORGE; efetivos não confirmados.
-**Objetivo:** corrigir regressão de tema após ClientRouter.
-- [x] Centralizei o tema e usei Event Delegation para DOM substituído.
-- [x] Preservei estado durante troca e escolha manual em localStorage.
-- [x] Protegi contra listeners duplicados, executei build e validei no navegador.
-**Resultado:** estabilizei o ciclo do tema sem referências a elementos removidos.
+## Manutenção
 
-### MISSÃO 007 | Foundation Review
-**Status:** Revisão independente inicial concluída; sem achados críticos/altos.
-**Execução:** SENTINEL; efetivos não confirmados.
-**Objetivo:** revisar a fundação.
-- [x] Revisei conteúdo, idiomas, temas, animações e Git.
-- [x] Registrei QA-001–004: query/hash, tema do sistema, documentação e rota fixa.
-- [x] A revisão não reportou achados críticos ou altos.
-**Resultado:** os achados foram tratados na entrada consolidada 007.1; detalhes no [Development Log](development-log.md).
-
-### MISSÃO 007.1 | Foundation Corrections
-**Status:** Implementação registrada; revisão focada concluída em 007.2; testes humanos pendentes.
-**Execução:** FORGE; efetivos não confirmados.
-**Objetivo:** corrigir QA-001 a QA-004.
-- [x] Corrigi rota localizada e preservação de query/fragmento.
-- [x] Sincronizei tema do sistema priorizando escolha manual.
-- [x] Desacoplei destaque de rota fixa e atualizei documentação.
-- [x] Executei build com cinco rotas; astro check bloqueado por incompatibilidade com TypeScript.
-**Resultado:** consolidei as entradas duplicadas sem renumerar; inspeções de navegação/tema/listeners seguem pendentes.
-
-### MISSÃO 007.2 | Targeted Review
-**Status:** Revisão independente concluída com ressalvas.
-**Execução:** SENTINEL; efetivos não confirmados.
-**Objetivo:** revisar correções QA-001–004.
-- [x] Revisei navegação, tema, documentação e destino de case.
-- [x] Executei build e confirmei cinco rotas.
-- [x] Registrei APPROVED WITH NOTES.
-- [ ] Confirmar query/hash, tema e reexecução de listener no navegador.
-**Resultado:** sem bloqueio estático; foi observada possibilidade de listener de idioma duplicado.
-
-### MISSÃO 008 | Project Showcase
-**Status:** Implementada; inspeção mobile/desktop do autor confirmada; outros testes e revisão pendentes.
-**Execução:** ATLAS/FORGE; efetivos não confirmados.
-**Objetivo:** apresentar interface, contexto e indicadores LilacKeys.
-- [x] Implementei showcase, expansão, lightbox localizado e dados tipados.
-- [x] Executei build com cinco rotas.
-- [x] Registrei validação mobile e desktop informada pelo autor.
-- [ ] Validar teclado, foco, animação, navegação, temas e revisão independente.
-**Resultado:** 787 instalações e 15 usuários semanais foram reportados para 22/11/2026–21/12/2026; definição de instalações e avaliação de cinco estrelas não confirmadas.
-
-### MISSÃO 009 | Tech Stack
-**Status:** Implementação concluída; inspeção final/revisão independente pendentes.
-**Execução:** FORGE; gpt-6.1-terra/Medium solicitados; efetivos não confirmados.
-**Objetivo:** apresentar tecnologias documentadas em seção reutilizável.
-- [x] Criei componente e dados tipados localizados.
-- [x] Diferenciei uso em projetos de conhecimentos em aprendizado.
-- [x] Retomei após bloqueio de sandbox e executei build com cinco rotas.
-- [ ] Concluir inspeção visual e revisão independente.
-**Resultado:** separei conteúdo de apresentação; astro check continua pendente.
-
-### MISSÃO 009.1 | Tech Stack Refinement
-**Status:** Refinamentos implementados; inspeção final/revisão pendentes.
-**Execução:** FORGE; gpt-6.1-terra/Low solicitados; efetivos não confirmados.
-**Objetivo:** melhorar distribuição e legibilidade.
-- [x] Ajustei categorias e nomes.
-- [x] Removi QA Quest como tecnologia e preservei PT-BR/EN.
-- [x] Executei build com cinco rotas.
-- [ ] Concluir inspeção visual e revisão independente.
-**Resultado:** mantive apresentação minimalista e registrei favicon.ico HTTP 404.
-
-### MISSÃO 009.2 | Tech Stack Final Polish
-**Status:** Parcial; marcas, validações humanas e revisão pendentes.
-**Execução:** FORGE; gpt-6.1-terra/Low solicitados; efetivos não confirmados.
-**Objetivo:** refinar ícones, nomes e documentação.
-- [x] Integrei nove SVGs locais Simple Icons e atualizei rótulos.
-- [x] Executei build com cinco rotas e verifiquei caminhos/estrutura reportados.
-- [ ] Confirmar marcas; Orca ADE e OpenAI Codex ficaram em texto.
-- [ ] Validar temas/idiomas e concluir revisão independente.
-**Resultado:** Chrome é representação comunitária, não logo da API Chrome Extensions. Créditos em [asset-credits.md](asset-credits.md).
-
-### MISSÃO 009.2.1 | Final Corrections
-**Status:** Parcial; validação humana ampla, licenças e revisão pendentes.
-**Execução:** FORGE; gpt-6.1-terra/Low solicitados; efetivos não confirmados.
-**Objetivo:** alinhar métricas, investigar marcas e corrigir documentação.
-- [x] Organizei métricas em título, valor e descrição.
-- [x] Consultei fontes; mantive Orca ADE e Codex em texto.
-- [x] Executei build, confirmei rotas, inspecionei nove SVGs e diff check.
-- [ ] Validar alinhamento, responsividade e acessibilidade em temas/idiomas.
-**Resultado:** mantive sistemas em 98% sem inferir os 2% restantes.
-
-### MISSÃO 009.2.2 | Project Showcase & Component Reusability
-**Status:** Implementação registrada; inspeção visual e revisão pendentes.
-**Execução:** FORGE; gpt-6.1-terra/Medium solicitados; efetivos não confirmados.
-**Objetivo:** reduzir densidade e reutilizar badges.
-- [x] Centralizei tecnologias e apliquei badge compartilhado.
-- [x] Separei métricas principais de detalhes expansíveis sem mudar valores.
-- [x] Corrigi checkboxes e executei build com cinco rotas.
-- [ ] Validar interação, acessibilidade, temas e idiomas no navegador.
-**Resultado:** usei details/summary e documentei reutilização do catálogo.
-
-### MISSÃO 009.2.3 | Disclosure & Metrics Refinement
-**Status:** Implementação concluída; autor aprovou barras; revisão independente pendente.
-**Execução:** FORGE; gpt-6.1-terra/Low solicitados; efetivos não confirmados.
-**Objetivo:** padronizar disclosure e visualizar distribuições.
-- [x] Removi marcador e acrescentei seta coerente com estado.
-- [x] Apresentei sete barras sem normalizar 98% de sistemas.
-- [x] Executei build e confirmei rotas, barras e CSS gerado.
-- [ ] Concluir revisão independente e testes de interação.
-**Resultado:** mantive fonte, período e ressalvas; instalações e 2% sem confirmação.
-
-### MISSÃO 009.2.4 | Technology Badges & Localization
-**Status:** Parcial; aprovação visual limitada; ícones e revisão pendentes.
-**Execução:** FORGE; gpt-6.1-terra/Low solicitados; efetivos não confirmados.
-**Objetivo:** padronizar badges e localização de percentuais.
-- [x] Corrigi stretch e alinhei colunas sem alturas fixas.
-- [x] Usei Intl.NumberFormat com duas casas decimais.
-- [x] Executei build, confirmei rotas, HTML localizado e diff check.
-- [x] Autor aprovou desktop, PT-BR e Light Mode.
-- [ ] Confirmar outros cenários e condições dos ícones.
-**Resultado:** build não substitui validação visual.
-
-### MISSÃO 009.2.5 | Technology Asset Discovery
-**Status:** Investigação concluída; condições de uso pendentes.
-**Execução:** NEXUS /root/nexus_assets; gpt-6.1-terra/Low solicitados; efetivos não confirmados.
-**Objetivo:** investigar fontes e condições de assets.
-- [x] Investiguei HTML5, Playwright, Cypress, Tailwind, Orca ADE, OpenAI Codex e Manifest V3.
-- [x] Registrei referências e distinção entre licença e direitos de marca.
-- [x] Autor obteve seis arquivos manualmente depois; não atribuo a obtenção ao NEXUS.
-- [ ] Confirmar origem individual e condições antes da integração.
-**Resultado:** Manifest V3 permanece textual; nenhum dos seis assets foi considerado integrado. Ver [asset-credits.md](asset-credits.md).
-
-### MISSÃO 009.2.6 | Local Technology Asset Integration
-**Status:** Integração técnica concluída; inspeção humana e revisão independente pendentes.
-**Execução:** FORGE; gpt-6.1-terra/Low solicitados; modelo e effort efetivos não confirmados.
-**Objetivo:** integrar assets locais elegíveis e reutilizá-los na Tech Stack e nos projetos.
-- [x] Integrei Playwright e Tailwind CSS; mantive Cypress em texto por exigência de permissão pública não obtida. HTML5 permanece com crédito público ao W3C.
-- [x] Otimizei Orca ADE de 1024 × 1024 (361.480 bytes) para 72 × 72 (3.951 bytes), preservando o original.
-- [x] Adicionei suporte compartilhado a darkIcon e incluí HTML e Tailwind na categoria Front-end e Playwright/Cypress em aprendizado prático.
-- [x] Documentei as fontes e os créditos; OpenAI Codex permanece textual enquanto o uso do símbolo e sua variante para Dark Mode não estiverem resolvidos.
-- [x] Build e verificação do diff concluídos; cinco rotas geradas.
-- [ ] Inspecionar visualmente os dois temas e mobile; concluir revisão independente.
-**Resultado:** mantive nomes textuais e arquivos originais; Manifest V3 continua textual. Fontes, termos e atribuições estão em [asset-credits.md](asset-credits.md).
-
-### MISSÃO 009.2.7 | Documentation Refactoring
-**Status:** Refatoração documental concluída; aceite humano pendente.
-**Execução:** SCRIBE; Luna/Medium solicitados; efetivos não confirmados.
-**Objetivo:** separar planejamento, histórico e créditos sem perder evidências.
-- [x] Condensei missões e consolidei duplicidade 007.1.
-- [x] Transferi decisões e aprendizados para [development-log.md](development-log.md).
-- [x] Centralizei fontes e condições em [asset-credits.md](asset-credits.md).
-- [x] Conferi links, checkboxes, histórico e diff documental.
-- [ ] Confirmar se a síntese atende à necessidade do autor.
-**Resultado:** roadmap registra status/backlog; log registra detalhes técnicos. Sem build por não alterar aplicação.
-
-### MISSÃO 009.2.8 | Theme-Aware Icon Regression Fix
-**Status:** Correção implementada; inspeção visual humana pendente.
-**Execução:** PULSE e FORGE; Luna/Low solicitados; modelo e effort efetivos não confirmados.
-**Objetivo:** restaurar ícones de tecnologias no Dark Mode mantendo variantes opcionais.
-- [x] Renderizei um ícone escuro com fallback para o ícone padrão.
-- [x] Preservei variantes explícitas, fallback textual e seletores do tema manual.
-- [x] Build gerou as cinco rotas; `git diff --check` passou.
-- [ ] Confirmar Light/Dark Mode e troca manual no navegador.
-- [ ] Concluir revisão independente.
-**Resultado:** a causa era a ausência de `darkIcon` no catálogo; o log técnico registra o diagnóstico e a correção.
-
-### MISSÃO 009.3 | Independent Review
-**Status:** Revisão estática concluída; validações complementares pendentes.
-**Execução:** SENTINEL; `gpt-6.1-terra`/Medium solicitados; modelo e effort efetivos não confirmados. Commit revisado: `cc638dee`.
-**Objetivo:** revisar independentemente a implementação acumulada das missões 008–009.2.8.
-- [x] Registrei o parecer **APPROVED WITH NOTES**, limitado à revisão estática.
-- [x] Documentei QA-005 (MEDIUM) e QA-006 (LOW) no Development Log.
-- [x] `git diff --check` passou na revisão.
-- [ ] Executar build, testes de navegador e validações complementares; verificar visualmente a variante `darkIcon` explícita.
-**Resultado:** a revisão estática não substitui validação funcional; QA-005 e QA-006 permanecem pendentes de correção.
-
-## Backlog técnico central
-
-### Qualidade, navegação e acessibilidade
-- [ ] Resolver incompatibilidade astro check/TypeScript sem alteração não autorizada de dependências.
-- [ ] Investigar favicon.ico HTTP 404.
-- [ ] Confirmar query/hash na troca de idioma (QA-001; 007–007.2).
-- [ ] Confirmar tema do sistema e precedência manual (QA-002).
-- [ ] Verificar possível listener de idioma duplicado em navegação repetida (nota 007.2).
-- [ ] Testar teclado, foco, leitores de tela, movimento reduzido, temas, idiomas e regressões.
-- [ ] Concluir validações complementares da revisão 009.3; a revisão estática não incluiu build nem testes de navegador.
-- [ ] Avaliar otimização de imagens com ferramenta e comparação visual.
-
-### Conteúdo e métricas
-- [ ] Confirmar definição/contexto das 787 instalações reportadas.
-- [ ] Confirmar 2% não atribuídos dos sistemas; preservar 83% e 15%.
-- [ ] Confirmar avaliações do LilacKeys antes de tratá-las como fatos.
-- [ ] Atualizar capturas com evidência e autorização.
-
-### Assets e marcas
-- [ ] Confirmar condições de publicação dos cinco ícones restantes e integrar apenas os aptos (009.2.5–009.2.6).
-- [ ] Confirmar diretrizes de marca dos nove ícones comunitários.
-- [ ] Verificar referências externas em SVGs antes da publicação.
-- [ ] Avaliar otimização PNG Orca ADE sem alterar original antes da elegibilidade.
-- [ ] Inspecionar créditos, badges, contraste, temas e responsividade.
+- Registro experiência, formação, métricas e afirmações profissionais somente com fontes verificáveis.
+- Distingo implementação, build, inspeção estática, revisão independente, relatos de navegador e verificação humana.
+- Registro modelos solicitados e efetivos separadamente. Não infiro valores ausentes.
+- Mantenho versões PT-BR e EN equivalentes, acessibilidade, temas e movimento reduzido.
+- Preservo atribuições e condições de marca. A licença do arquivo não implica licença da marca.
+- Preservo mudanças staged e unstaged. Não faço stage, commit, push, descarte ou mudança de configuração sem autorização.
+- Amplio aprovação visual somente quando o autor confirmar a nova condição.
