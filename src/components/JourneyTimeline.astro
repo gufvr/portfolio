@@ -1,0 +1,40 @@
+---
+import { journey } from '../data/journey';
+
+interface Props { pt: boolean }
+const { pt } = Astro.props;
+const language = pt ? 'pt' : 'en';
+---
+<section id="journey" aria-labelledby="journey-heading">
+  <div class="heading">
+    <h2 id="journey-heading">{pt ? 'Minha trajetória' : 'My journey'}</h2>
+    <span class="label">{pt ? 'Trajetória' : 'Journey'}</span>
+  </div>
+  <ol class="timeline">
+    {journey.map((entry) => <li class="timeline-entry">
+      <article>
+        {entry.period && <p class="timeline-period">{entry.period[language]}</p>}
+        <h3>{entry.title[language]}</h3>
+        {entry.organization && <p class="timeline-organization">{entry.organization}</p>}
+        <p class="timeline-copy">{entry.description[language]}</p>
+        {entry.highlight && <div class="timeline-highlight">
+          <h4>{entry.highlight.title[language]}</h4>
+          <p class="timeline-copy">{entry.highlight.description[language]}</p>
+        </div>}
+      </article>
+    </li>)}
+  </ol>
+</section>
+<style>
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 1px solid var(--line); }
+  .timeline-entry { position: relative; padding: 0 0 2.5rem; }
+  .timeline-entry:last-child { padding-bottom: 0; }
+  .timeline-entry::before { content: ''; position: absolute; top: .55rem; left: -1.875rem; width: .625rem; height: .625rem; border-radius: 50%; background: var(--accent); }
+  .timeline-entry h3 { margin: 0; }
+  .timeline-period { color: var(--accent); font-size: .875rem; margin: 0 0 .35rem; }
+  .timeline-organization { margin: .25rem 0 0; }
+  .timeline-copy { max-width: 700px; color: var(--muted); margin: .75rem 0 0; }
+  .timeline-highlight { margin-top: 1.25rem; padding: 1rem 1.25rem; border-left: 2px solid var(--accent); background: var(--surface); }
+  .timeline-highlight h4 { margin: 0; font-size: 1rem; }
+  .timeline-highlight .timeline-copy { margin-top: .5rem; }
+</style>

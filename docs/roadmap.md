@@ -15,20 +15,16 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 
 ## Estado atual
 
-- A Missão 009.6 continua historicamente **BLOCKED** para aceitação integral por cobertura incompleta.
-- A implementação 009.6.1 foi revisada em 009.7. A primeira revisão reprovou o tratamento de fragmentos e de cliques especiais. A correção 009.7.1 recebeu **APPROVED WITH NOTES** na rodada 1/2, sem defeito confirmado.
-- A correção 009.7.1 preserva fragmentos por existência de ID ou âncora, sem condicionar à visibilidade nem chamar replaceState na entrada atual. FORGE relatou checks e casos de navegador; esses testes ainda não foram validados independentemente.
-- O autor relata 14 verificações humanas e um vídeo. A aprovação descrita limita-se ao hero desktop Light Mode em PT e EN e à troca de idioma sem salto nessa condição.
-- O teste FORGE com 640 pixels CSS e DPR 2 foi uma aproximação, não zoom real de 200 por cento. A tentativa de ponteiro falhou com InvalidStateError em documento oculto. A hipótese sobre hash anterior não foi confirmada.
-- O worker de validação relatou build com cinco rotas e git diff --check aprovado. FORGE também relatou os checks da 009.7.1. SENTINEL não executou esses builds nem validou os testes independentemente.
-- O catálogo em src/data/technologies.ts contém 15 tecnologias e 13 entradas com ícone. Cypress e OpenAI Codex permanecem textuais até resolver condições de marca e créditos. As deleções dos sete assets-staging permanecem staged e as cópias locais ainda existem.
-- As métricas reportadas para 22/11/2026 a 21/12/2026 incluem 787 instalações e 15 usuários semanais. A definição de instalações e as avaliações do produto seguem sem confirmação. Na distribuição de sistemas, 83 por cento e 15 por cento permanecem como reportados, com 2 por cento sem atribuição confirmada.
-- O autor já cadastrou LinkedIn. Vercel ainda não está configurada. Não houve publicação ou release.
+- Segundo o autor, o ciclo 009 foi consolidado em seis commits. Antes da Missão 010, `main` estava sincronizada com `origin/main`, limpa no checkpoint `7283986`.
+- A revisão estática independente da 009.7.1 recebeu **APPROVED WITH NOTES**, sem defeitos confirmados. A cobertura de navegador reportada por FORGE não foi repetida por SENTINEL; voltar/avançar, Cmd no macOS, Alt-download e validações completas de case/CTA continuam pendentes.
+- A Missão 010 implementou localmente a timeline profissional e acadêmica bilíngue. SENTINEL emitiu **APPROVED WITH NOTES** em revisão estática independente, sem defeitos confirmados; não foi aprovação humana nem repetiu o build ou Edge reportados por FORGE. Tab sequencial e inspeção visual manual continuam pendentes.
+- O autor informa build em 3,03 s e cinco rotas; FORGE também reportou build de cinco rotas e checks aprovados.
+- Cypress e OpenAI Codex continuam textuais enquanto condições de marca e créditos não forem resolvidas. A definição das 787 instalações, avaliações do produto e 2 por cento sem atribuição de sistemas seguem sem confirmação.
+- Vercel não está configurada; não houve publicação ou release.
 
 ## Próximas entregas
 
-- **010 Professional & Academic Timeline**. Status: planejada. Execução: não iniciada. Objetivo: apresentar uma linha do tempo profissional e acadêmica somente com fatos verificáveis.
-- **Vercel Preview**. Status: planejada. Execução: Vercel ainda não configurada. Objetivo: preparar uma prévia, sem publicar nesta etapa documental.
+- **Vercel Preview**. Status: planejada; não iniciada. A Vercel ainda não está configurada. Próxima entrega: preparar e validar uma prévia antes de qualquer publicação.
 - **Favicon e validação publicada**. Status: pendentes. Execução: não iniciada nesta etapa. Objetivo: verificar o favicon, validar uma publicação futura e registrar evidência antes de propor a primeira release pública.
 - **011 Engineering Notes**. Status: futura proposta. Execução: não iniciada. Objetivo: definir um espaço para notas de engenharia e novos conteúdos.
 
@@ -55,25 +51,9 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 | 007.1 Foundation Corrections | Rotas, query, fragmento, tema e destino de case | Implementação registrada; testes humanos pendentes. |
 | 007.2 Targeted Review | Correções de QA-001 a QA-004 | **APPROVED WITH NOTES**; validações humanas pendentes. |
 | 008 Project Showcase | LilacKeys, capturas, expansão e métricas | Implementação e inspeção mobile/desktop relatadas pelo autor. |
-| 009 Tech Stack | Catálogo tipado e componente reutilizável | Implementação; inspeção e revisão pendentes. |
-| 009.1 Tech Stack Refinement | Categorias, nomes e legibilidade | Refinamentos implementados; inspeção e revisão pendentes. |
-| 009.2 Tech Stack Final Polish | Ícones, nomes e documentação | Parcial; condições de marca e validações pendentes. |
-| 009.2.1 Final Corrections | Métricas, marca e documentação | Parcial; validação humana ampla e condições de marca pendentes. |
-| 009.2.2 Project Showcase & Component Reusability | Densidade e badges reutilizáveis | Implementação registrada; inspeção e revisão pendentes. |
-| 009.2.3 Disclosure & Metrics Refinement | Disclosure e barras em escala 0 a 100 por cento | Implementação concluída; aprovação de barras relatada pelo autor. |
-| 009.2.4 Technology Badges & Localization | Alinhamento e percentuais localizados | Parcial; aprovação visual limitada a desktop, PT-BR e Light Mode. |
-| 009.2.5 Technology Asset Discovery | Fontes, marcas e condições de assets | Investigação concluída; condições de uso pendentes. |
-| 009.2.6 Local Technology Asset Integration | Assets elegíveis, badges e imagem Orca ADE | Integração técnica concluída; inspeção humana e revisão pendentes. |
-| 009.2.7 Documentation Refactoring | Roadmap, histórico e créditos | Refatoração documental concluída; aceite humano pendente. |
-| 009.2.8 Theme-Aware Icon Regression Fix | Fallback de ícones em Dark Mode | Correção implementada; inspeção visual humana pendente. |
-| 009.3 Independent Review | Implementação acumulada de 008 a 009.2.8 | **APPROVED WITH NOTES**, limitada à revisão estática. |
-| 009.4 Editorial & QA Corrections | Conteúdo bilíngue, QA-005 e QA-006 | Implementada; QA-005/006 registrados como resolvidos. |
-| 009.4.1 Decisão editorial do autor | Texto do hero e largura a partir de 1456 pixels | Concluída conforme relato FORGE; inspeção visual manual não realizada. |
-| 009.5 Revisão independente SENTINEL | Conteúdo, build, assets e limites de inspeção | **CHANGES REQUESTED**. |
-| 009.6 Evidências de histórico, assets e navegador | Histórico, estado de assets, build e método Edge reportado | **BLOCKED** para aceitação integral por cobertura incompleta; parecer histórico preservado. |
-| 009.6.1 Implementação de troca de idioma | Primeira implementação do tratamento de fragmentos | Implementação registrada; revisão subsequente em 009.7 reprovou a lógica de fragmentos. |
-| 009.7 Revisão da troca de idioma | Revisão da implementação 009.6.1 | Executada; reprovação inicial preservada e seguida pela correção 009.7.1. |
-| 009.7.1 Correção e revisão focalizada | Correção FORGE e revisão SENTINEL da navegação | **APPROVED WITH NOTES**, rodada 1/2; casos reportados ainda não validados independentemente. |
+| 009 Ciclo Tech Stack, conteúdo e navegação | Entregas 009 a 009.7.1, consolidadas em seis commits segundo o autor | 009.7.1 **APPROVED WITH NOTES** em revisão estática independente; sem defeitos confirmados, com validações de navegador ainda pendentes. |
+| 010 Professional & Academic Timeline | Timeline bilíngue profissional e acadêmica | **APPROVED WITH NOTES** após revisão estática independente; build e Edge são evidências FORGE, não reexecutadas por SENTINEL. Tab sequencial e inspeção visual pendentes. |
+| 010.1 External Links Behavior | Links externos em nova guia com `noopener noreferrer` | FORGE reportou auditoria de 50 links nas cinco rotas; um caso Edge confirmou nova página externa e CTA interno na página atual. Inspeção visual e revisão independente pendentes. |
 
 A evidência detalhada, a autoria, os modelos, os diagnósticos, os testes e seus limites estão no [Development Log](development-log.md). A execução de uma missão não implica publicação.
 
