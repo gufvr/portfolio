@@ -1,11 +1,11 @@
-# Dependências
+# Dependencies
 node_modules/
 
-# Arquivos gerados pelo Astro
+# Astro generated files
 dist/
 .astro/
 
-# Variáveis de ambiente
+# Environment variables
 .env
 .env.*
 !.env.example
@@ -13,6 +13,9 @@ dist/
 # Logs
 *.log
 
-# Arquivos do sistema operacional
+# Operating system files
 .DS_Store
 Thumbs.db
+
+# Local assets pending review and approval
+/assets-staging/
