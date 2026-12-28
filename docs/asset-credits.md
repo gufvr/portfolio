@@ -44,5 +44,8 @@ Manifest V3 é uma versão da especificação de extensões Chromium, não uma m
 ## Integração HTML5
 O autor declarou que html.svg foi obtido em https://www.w3.org/html/logo/downloads/HTML5_Badge.svg. Integrei como html5.svg sem modificar o arquivo, com crédito público ao W3C e licença CC BY 3.0: https://www.w3.org/html/logo/faq.html. A comparação direta com a fonte não foi possível nesta execução.
 
+## Favicon
+O autor forneceu `public/favicon.png` como arte GF gerada com apoio de IA e aprovada por ele. `public/favicon.ico` e `public/apple-touch-icon.png` são derivados locais dessa arte; não registrei fonte externa ou licença de terceiros para esses arquivos. A inspeção visual final do favicon em navegador nos tamanhos 16, 32 e 48 px permanece pendente.
+
 ## Avisos acessíveis na distribuição
 As atribuições do HTML5 e Git continuam no rodapé. Os avisos de Playwright (CC BY 4.0) e Orca ADE (MIT) estão em [`public/asset-attributions.txt`](../public/asset-attributions.txt), linkado no rodapé. Tailwind é identificado sem sugerir afiliação. Cypress permanece textual por falta da permissão de uso público exigida por seus termos.
