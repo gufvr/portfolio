@@ -166,3 +166,7 @@ FORGE atualizou as referências em `Layout.astro` e no head independente de `ind
 Registrei a implementação SEO pré-release: metadados para compartilhamento, `robots.txt` e sitemap estático. SENTINEL verificou independentemente o build de cinco páginas, com duração registrada de 1,98 s, e emitiu **APPROVED WITH NOTES**. A revisão não incluiu navegador nem auditor dedicado de acessibilidade ou desempenho; a imagem social própria continua pendente e o sitemap estático requer manutenção quando as rotas mudarem. Não trato o parecer como aprovação humana.
 
 O autor relatou um incidente ao mudar para `main`: o Windows bloqueou `public/favicon.png`; `pwsh.exe` PID 9672 foi identificado e encerrado pelo autor, que fez backup temporário. Segundo o relato, o fast-forward foi concluído e o HEAD ficou sincronizado em `d2a7413`; nenhum commit foi perdido e não houve mudança em produção. A origem do lock permanece desconhecida. Registro esses fatos como relato do autor, não como reprodução ou evidência própria do incidente.
+
+## MISSÃO 010.4.1 | Imagem social
+
+O autor forneceu uma imagem social gerada com apoio de IA e aprovada por ele. A imagem foi redimensionada para 1200 × 630 px (492677 bytes) e os metadados sociais foram incluídos. O build local gerou cinco rotas e os metadados foram verificados; SENTINEL emitiu **APPROVED WITH NOTES**. A publicação em produção e a inspeção visual independente permanecem pendentes; o parecer não equivale a aprovação humana.

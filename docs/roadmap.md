@@ -17,16 +17,14 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 
 - Segundo o autor, o ciclo 009 foi consolidado em seis commits. Antes da Missão 010, `main` estava sincronizada com `origin/main`, limpa no checkpoint `7283986`.
 - A revisão estática independente da 009.7.1 recebeu **APPROVED WITH NOTES**, sem defeitos confirmados. A cobertura de navegador reportada por FORGE não foi repetida por SENTINEL; voltar/avançar, Cmd no macOS, Alt-download e validações completas de case/CTA continuam pendentes.
-- As Missões 010.3 e 010.4 estão concluídas localmente. Na 010.4, SENTINEL verificou independentemente o build de cinco páginas e emitiu **APPROVED WITH NOTES**; não houve verificação em navegador nem auditoria dedicada de acessibilidade ou desempenho.
-- A imagem social própria continua pendente. O sitemap é estático e exige manutenção manual quando as rotas mudarem.
+- As Missões 010.3, 010.4 e 010.4.1 estão concluídas localmente. Na 010.4.1, o build local gerou cinco rotas e os metadados foram verificados; SENTINEL emitiu **APPROVED WITH NOTES**.
+- A publicação da imagem social e sua inspeção visual independente continuam pendentes. O sitemap é estático e exige manutenção manual quando as rotas mudarem.
 - Cypress e OpenAI Codex continuam textuais enquanto condições de marca e créditos não forem resolvidas. A definição das 787 instalações, avaliações do produto e 2 por cento sem atribuição de sistemas seguem sem confirmação.
 - Segundo o autor, o site está hospedado em [gufvr.vercel.app](https://gufvr.vercel.app/). A publicação das mudanças da Missão 010.3 não foi confirmada; a inspeção visual final do favicon em 16/32/48 px e a revisão independente permanecem pendentes.
 
 ## Próximas entregas
 
-- **Vercel Preview**. O autor informa que o site já está hospedado. A validação pré-release das mudanças atuais não foi confirmada; próxima entrega: conferir uma prévia publicada antes de propor release.
-- **Validação publicada**. Conferir uma prévia publicada antes de propor release; a publicação das mudanças atuais não foi confirmada.
-- **Imagem social própria**. Criar e validar uma imagem social original.
+- **Validação publicada**. O autor informa que o site está hospedado; conferir a imagem social numa prévia publicada e fazer inspeção visual independente antes de propor release.
 - **011 Engineering Notes**. Status: futura proposta. Execução: não iniciada. Objetivo: definir um espaço para notas de engenharia e novos conteúdos.
 
 ## Releases
@@ -57,6 +55,7 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 | 010.1 External Links Behavior | Links externos em nova guia com `noopener noreferrer` | FORGE reportou auditoria de 50 links nas cinco rotas; um caso Edge confirmou nova página externa e CTA interno na página atual. Inspeção visual e revisão independente pendentes. |
 | 010.3 Favicon | ICO regenerado com transparência e referências ICO/PNG versionadas como `v=3` | Concluída; inspeção visual no navegador em 16/32/48 px e validação publicada seguem pendentes. |
 | 010.4 SEO pré-release | Metadados, robots e sitemap estático | Concluída; SENTINEL verificou independentemente build e cinco páginas e emitiu **APPROVED WITH NOTES**. Sem navegador ou auditoria dedicada de acessibilidade/desempenho; imagem social própria e manutenção manual do sitemap pendentes. |
+| 010.4.1 Imagem social | Imagem social fornecida pelo autor, gerada com IA e aprovada; metadados sociais | Concluída localmente; build com cinco rotas e metadados verificados; SENTINEL **APPROVED WITH NOTES**. Produção e inspeção visual independente pendentes. |
 
 A evidência detalhada, a autoria, os modelos, os diagnósticos, os testes e seus limites estão no [Development Log](development-log.md). A execução de uma missão não implica publicação.
 

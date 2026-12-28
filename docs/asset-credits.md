@@ -47,5 +47,8 @@ O autor declarou que html.svg foi obtido em https://www.w3.org/html/logo/downloa
 ## Favicon
 O autor forneceu `public/favicon.png` como arte GF gerada com apoio de IA e aprovada por ele. `public/favicon.ico` e `public/apple-touch-icon.png` são derivados locais dessa arte; não registrei fonte externa ou licença de terceiros para esses arquivos. A inspeção visual final do favicon em navegador nos tamanhos 16, 32 e 48 px permanece pendente.
 
+## Imagem social
+O autor forneceu `public/og-image.png`, imagem gerada com apoio de IA e aprovada por ele. O arquivo foi redimensionado para 1200 × 630 px e tem 492677 bytes. Não foi informada fonte externa nem licença de terceiros; publicação em produção e inspeção visual independente permanecem pendentes.
+
 ## Avisos acessíveis na distribuição
 As atribuições do HTML5 e Git continuam no rodapé. Os avisos de Playwright (CC BY 4.0) e Orca ADE (MIT) estão em [`public/asset-attributions.txt`](../public/asset-attributions.txt), linkado no rodapé. Tailwind é identificado sem sugerir afiliação. Cypress permanece textual por falta da permissão de uso público exigida por seus termos.
