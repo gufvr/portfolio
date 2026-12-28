@@ -20,12 +20,12 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 - A Missão 010 implementou localmente a timeline profissional e acadêmica bilíngue. SENTINEL emitiu **APPROVED WITH NOTES** em revisão estática independente, sem defeitos confirmados; não foi aprovação humana nem repetiu o build ou Edge reportados por FORGE. Tab sequencial e inspeção visual manual continuam pendentes.
 - O autor informa build em 3,03 s e cinco rotas; FORGE também reportou build de cinco rotas e checks aprovados.
 - Cypress e OpenAI Codex continuam textuais enquanto condições de marca e créditos não forem resolvidas. A definição das 787 instalações, avaliações do produto e 2 por cento sem atribuição de sistemas seguem sem confirmação.
-- Vercel não está configurada; não houve publicação ou release.
+- Segundo o autor, o site está hospedado em [gufvr.vercel.app](https://gufvr.vercel.app/). A publicação das mudanças da Missão 010.3 não foi confirmada; a inspeção visual final do favicon em 16/32/48 px e a revisão independente permanecem pendentes.
 
 ## Próximas entregas
 
-- **Vercel Preview**. Status: planejada; não iniciada. A Vercel ainda não está configurada. Próxima entrega: preparar e validar uma prévia antes de qualquer publicação.
-- **Favicon e validação publicada**. Status: pendentes. Execução: não iniciada nesta etapa. Objetivo: verificar o favicon, validar uma publicação futura e registrar evidência antes de propor a primeira release pública.
+- **Vercel Preview**. O autor informa que o site já está hospedado. A validação pré-release das mudanças atuais não foi confirmada; próxima entrega: conferir uma prévia publicada antes de propor release.
+- **Favicon e validação publicada**. Assets e referências locais implementados. Inspeção visual final em navegador nos tamanhos 16/32/48 px, revisão independente e validação pré-release das mudanças permanecem pendentes.
 - **011 Engineering Notes**. Status: futura proposta. Execução: não iniciada. Objetivo: definir um espaço para notas de engenharia e novos conteúdos.
 
 ## Releases
@@ -54,6 +54,7 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 | 009 Ciclo Tech Stack, conteúdo e navegação | Entregas 009 a 009.7.1, consolidadas em seis commits segundo o autor | 009.7.1 **APPROVED WITH NOTES** em revisão estática independente; sem defeitos confirmados, com validações de navegador ainda pendentes. |
 | 010 Professional & Academic Timeline | Timeline bilíngue profissional e acadêmica | **APPROVED WITH NOTES** após revisão estática independente; build e Edge são evidências FORGE, não reexecutadas por SENTINEL. Tab sequencial e inspeção visual pendentes. |
 | 010.1 External Links Behavior | Links externos em nova guia com `noopener noreferrer` | FORGE reportou auditoria de 50 links nas cinco rotas; um caso Edge confirmou nova página externa e CTA interno na página atual. Inspeção visual e revisão independente pendentes. |
+| 010.3 Favicon | ICO regenerado com transparência e referências ICO/PNG versionadas como `v=3` | Build e sequência de três links nos cinco HTMLs aprovados/reportados. Composição em fundos claro/escuro mostrou baixo contraste do GF branco no claro e melhor leitura no escuro; teste no Edge e causa da ausência anterior não confirmados. Inspeção visual no navegador em 16/32/48 px, revisão independente e validação pré-release pendentes. Site hospedado em Vercel segundo o autor; publicação destas mudanças não confirmada. |
 
 A evidência detalhada, a autoria, os modelos, os diagnósticos, os testes e seus limites estão no [Development Log](development-log.md). A execução de uma missão não implica publicação.
 
@@ -71,7 +72,7 @@ A evidência detalhada, a autoria, os modelos, os diagnósticos, os testes e seu
 
 ### Qualidade, conteúdo e métricas
 - [ ] Resolver o bloqueio de astro check e registrar a validação de tipos sem instalar ou mudar dependências sem autorização.
-- [ ] Investigar o favicon.ico HTTP 404.
+- [ ] Inspecionar no navegador a legibilidade do favicon em 16, 32 e 48 px.
 - [ ] Confirmar a definição das 787 instalações, as avaliações do LilacKeys e os 2 por cento sem atribuição de sistemas.
 - [ ] Atualizar capturas somente com evidência e autorização.
 

@@ -11,7 +11,7 @@ const relativePath = targetPath.replace(/^\//, '').replace(/\/$/, '');
 const available = Object.keys(pages).some((page) => page === '../pages/' + relativePath + '.astro' || page === '../pages/' + relativePath + '/index.astro');
 const localizedPath = targetPath + Astro.url.search + Astro.url.hash;
 ---
-<!doctype html><html lang={pt ? 'pt-BR' : 'en'}><head><meta charset="utf-8"/><ClientRouter /><meta name="viewport" content="width=device-width"/><meta name="description" content={pt ? 'Portfólio de Gustavo Favero: projetos de software e aprendizados práticos.' : 'Gustavo Favero portfolio: software projects and practical learning.'}/><title>{title} | Gustavo Favero</title><script is:inline>
+<!doctype html><html lang={pt ? 'pt-BR' : 'en'}><head><meta charset="utf-8"/><ClientRouter /><meta name="viewport" content="width=device-width"/><link rel="icon" type="image/x-icon" href="/favicon.ico?v=3"/><link rel="icon" type="image/png" href="/favicon.png?v=3"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/><meta name="description" content={pt ? 'Portfólio de Gustavo Favero: projetos de software e aprendizados práticos.' : 'Gustavo Favero portfolio: software projects and practical learning.'}/><title>{title} | Gustavo Favero</title><script is:inline>
   (() => {
     if (window.__portfolioThemeInitialized) return;
     window.__portfolioThemeInitialized = true;

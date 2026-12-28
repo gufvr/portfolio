@@ -18,10 +18,10 @@ export const journey: JourneyEntry[] = [
       en: 'I work in technical support, handling incidents, investigating failures, solving problems and supporting continuous improvement.',
     },
     highlight: {
-      title: { pt: 'Destaque na experiência', en: 'Experience highlight' },
+      title: { pt: 'Destaque na experiência', en: 'Professional highlight' },
       description: {
-        pt: 'Liderei o lado operacional de uma troca de titularidade e, com apoio de IA, concebi e prototipei uma solução considerando experiência do cliente, regras fiscais e financeiras, segurança, robustez e agilidade. O protótipo recebeu feedback positivo e foi aceito pela equipe de tecnologia.',
-        en: 'I led the operational side of an ownership transfer and, with AI support, conceived and prototyped a solution considering customer experience, tax and financial rules, security, robustness and agility. The prototype received positive feedback and was accepted by the technology team.',
+        pt: 'Liderei a frente operacional do projeto de reformulação completa da funcionalidade de troca de titularidade da Eduzz. Fui responsável pela concepção e prototipagem de uma nova solução com apoio de IA, considerando a experiência do cliente (CX), as regras fiscais e financeiras, a segurança, a robustez e a agilidade do processo. A proposta recebeu feedback positivo da equipe de tecnologia, foi aprovada e posteriormente implementada.',
+        en: "I led the operational side of a project to completely redesign Eduzz's ownership transfer functionality. I was responsible for designing and prototyping a new solution with the help of AI, considering customer experience (CX), tax and financial business rules, security, reliability, and operational efficiency. The proposal received positive feedback from the technology team, was approved, and subsequently implemented.",
       },
     },
   },
