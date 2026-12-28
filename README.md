@@ -3,6 +3,8 @@
 
 Meu espaço na internet para compartilhar projetos, experiências, aprendizados e minha evolução profissional em tecnologia.
 
+Site oficial: [gufvr.vercel.app](https://gufvr.vercel.app/).
+
 Atualmente, atuo em suporte técnico e venho construindo minha trajetória em desenvolvimento de software, automação e engenharia de sistemas agênticos.
 
 Acredito que a tecnologia ganha valor quando é utilizada para resolver problemas reais. Por isso, busco transformar necessidades do cotidiano, curiosidades e aprendizados em projetos que possam contribuir tanto para minha evolução quanto para outras pessoas.
