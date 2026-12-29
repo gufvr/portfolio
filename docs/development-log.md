@@ -192,3 +192,23 @@ SENTINEL calculou o contraste estático WCAG das cores sólidas CSS `text`, `mut
 Na análise estática de desempenho, SENTINEL registrou CSS de 12.066 B, JavaScript do ClientRouter de 17.324 B, HTML das homes PT/EN de 44.559/44.211 B e dos cases de 22.647/22.336 B. O PNG de métricas tem 1.705.746 B e usa carregamento tardio; o favicon PNG tem 460.231 B. A imagem OG de 492.677 B aparece somente nos metadados sociais. São bytes brutos, sem compressão. A folha de estilos e os scripts clássicos inline são potencialmente bloqueantes; o módulo é diferido. Não houve medição real de bloqueio ou LCP.
 
 Para medir manualmente quando Lighthouse estiver disponível, abro a prévia publicada ou executo `npm run preview` após o build e acesso a URL local informada. No Chrome ou Edge, abro DevTools → Lighthouse e executo as auditorias Mobile e Desktop em perfil sem extensões. Registro versão do navegador e do Lighthouse, ambiente, URL, LCP, CLS, TBT e relatório. Repito as execuções para observar variabilidade. Esses resultados são de laboratório; dados reais do CrUX dependem de disponibilidade e devem ser registrados separadamente. O procedimento permanece pendente e não foi executado nesta missão. Não exige instalação de dependências.
+
+## MISSÃO 010.4.3 | Validação do Preview
+
+Segundo o autor, o Preview do commit `ee3146f` ficou Ready em 6 s. `git ls-remote` confirmou a feature em `ee3146f` e `main` em `d2a7413`. O diff `7c67f25..ee3146f` contém apenas README e os dois documentos, sem alterações de código ou assets. A evidência anterior de build com cinco rotas permanece válida para o código daquele checkpoint.
+
+O autor reportou Lighthouse 13.6.0 Mobile no Preview, com Moto G Power e Slow 4G. Na segunda execução, informou Performance 95, Accessibility 100, Best Practices 100, SEO 69 e Agentic Browsing 2/2. FCP e LCP foram 1,0 s, TBT 260 ms, CLS 0 e Speed Index 1,0 s. A primeira execução teve Performance 78 e TBT 1010 ms. Na segunda, apenas Bitwarden foi informado. O Lighthouse relatou interferência de extensões, sem comprovar causalidade exclusiva para a variação.
+
+Em 28/12/2026, o autor forneceu resultados Desktop do Preview `ee3146f`, com Lighthouse 13.6.0, Chromium 159.0.0.0, Navigation e throttling personalizado. Na sessão normal, Performance, Accessibility e Best Practices foram 100, SEO 69 e Agentic Browsing 2/2. FCP e LCP foram 0,3 s, TBT 80 ms, CLS 0, Speed Index 0,5 s e houve 2 tarefas longas. Na sessão anônima, as pontuações foram 100/100/100/69 e Agentic Browsing 2/2. FCP e LCP foram 0,3 s, TBT 0 ms, CLS 0, Speed Index 0,4 s e houve 1 tarefa longa.
+
+São dados de laboratório fornecidos pelo autor, sem reprodução independente. A auditoria Mobile anterior não é diretamente equivalente. As diferenças observadas não podem ser atribuídas exclusivamente a extensões ou ao código.
+
+O SEO 69 foi atribuído ao `noindex` do Preview. A indexabilidade oficial deve ser verificada após a integração e publicação. O campo de aceite visual do Preview permanece sem resposta. A aprovação anterior da imagem social não cobre a aparência do Preview. O único critério obrigatório ainda pendente é o aceite visual explícito. O parecer permanece **BLOCKED** até esse aceite. As missões 011 e 012 continuam propostas pós-release, e as verificações pós-integração permanecem futuras.
+
+### Resolução do parecer da 010.4.3
+
+O autor confirmou explicitamente a inspeção visual e funcional do Preview `ee3146f`, a conferência do checklist e a ausência de problemas impeditivos no escopo. Concedeu o aceite. O bloqueio histórico acima fica preservado como registro da avaliação anterior.
+
+O parecer atual é **APPROVED** para o escopo do Preview. A evidência de build com cinco rotas e validação funcional local da 010.4.2 permanece aplicável, pois não houve alteração funcional desde então. Os resultados Lighthouse Mobile e Desktop são evidências de laboratório fornecidas pelo autor, sem reprodução independente. O aceite resolve a pendência visual e funcional registrada, sem ampliar a cobertura dos testes anteriores.
+
+A indexabilidade oficial e as verificações de produção ficam para após integração e publicação. Otimizações e verificações futuras não impedem o aceite deste escopo. As missões 011 e 012 permanecem propostas pós-release, sem início de implementação.
