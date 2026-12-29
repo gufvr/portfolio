@@ -3,6 +3,8 @@
 
 Meu espaço na internet para compartilhar projetos, experiências, aprendizados e minha evolução profissional em tecnologia.
 
+Site oficial: [gufvr.vercel.app](https://gufvr.vercel.app/).
+
 Atualmente, atuo em suporte técnico e venho construindo minha trajetória em desenvolvimento de software, automação e engenharia de sistemas agênticos.
 
 Acredito que a tecnologia ganha valor quando é utilizada para resolver problemas reais. Por isso, busco transformar necessidades do cotidiano, curiosidades e aprendizados em projetos que possam contribuir tanto para minha evolução quanto para outras pessoas.
@@ -91,7 +93,7 @@ Escolhi uma stack relativamente enxuta para manter o projeto simples, sustentáv
 
 Este portfólio também faz parte da minha jornada de aprendizado em AI Agent Engineering.
 
-Durante seu desenvolvimento, utilizo o ATLAS, um ambiente de desenvolvimento agêntico que configurei sobre Orca ADE e OpenAI Codex.
+Durante seu desenvolvimento, utilizo o ATLAS, um ambiente de desenvolvimento agêntico que configurei inicialmente sobre Orca ADE e OpenAI Codex. A migração para Codex Desktop teve validação local de delegações nativas; Orca permanece como alternativa de contingência.
 
 Minha arquitetura é composta por um supervisor e seis especialistas:
 

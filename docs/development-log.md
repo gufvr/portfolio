@@ -160,3 +160,55 @@ Depois, o autor relatou que o favicon não aparecia no Edge e que adicionar manu
 No acompanhamento, FORGE verificou que o ICO anterior tinha quatro payloads PNG RGB sem alfa em 16, 32, 48 e 64 px. O PNG de origem é 1254×1254 com alfa (mínimo 0, máximo 255); o Apple touch icon de 180×180 é opaco. FORGE regenerou somente `public/favicon.ico` a partir do PNG original, com payloads PNG RGBA em 16, 32 e 48 px e pixels transparentes nas três imagens (149, 684 e 1659, respectivamente). Os hashes do PNG original e do Apple touch icon permaneceram inalterados.
 
 FORGE atualizou as referências em `Layout.astro` e no head independente de `index.astro`: ICO `?v=3`, PNG `?v=3` e Apple touch icon, nessa ordem. FORGE reportou build aprovado em 1,80 s com cinco rotas, os três links nessa ordem nos cinco HTMLs de `dist`, assets de `dist` idênticos aos de `public` e `git diff --check` e `git diff --cached --check` aprovados. Minha verificação confirmou os cinco HTMLs e a ordem. Uma composição de imagem em fundos claro e escuro mostrou baixo contraste do GF branco no fundo claro e melhor leitura no escuro; não fiz teste no Edge. Nem a observação anterior do autor nem essa composição confirmam a causa da ausência do ícone no navegador. A verificação manual no Edge, a inspeção no navegador em 16/32/48 px, a revisão independente e a validação pré-release permanecem pendentes. O modelo/esforço FORGE foram solicitados como `gpt-6-luna`/`low`; os valores efetivos não foram expostos independentemente.
+
+## MISSÃO 010.4 | SEO pré-release
+
+Registrei a implementação SEO pré-release: metadados para compartilhamento, `robots.txt` e sitemap estático. SENTINEL verificou independentemente o build de cinco páginas, com duração registrada de 1,98 s, e emitiu **APPROVED WITH NOTES**. A revisão não incluiu navegador nem auditor dedicado de acessibilidade ou desempenho; a imagem social própria continua pendente e o sitemap estático requer manutenção quando as rotas mudarem. Não trato o parecer como aprovação humana.
+
+O autor relatou um incidente ao mudar para `main`: o Windows bloqueou `public/favicon.png`; `pwsh.exe` PID 9672 foi identificado e encerrado pelo autor, que fez backup temporário. Segundo o relato, o fast-forward foi concluído e o HEAD ficou sincronizado em `d2a7413`; nenhum commit foi perdido e não houve mudança em produção. A origem do lock permanece desconhecida. Registro esses fatos como relato do autor, não como reprodução ou evidência própria do incidente.
+
+## MISSÃO 010.4.1 | Imagem social
+
+O autor forneceu uma imagem social gerada com apoio de IA e aprovada por ele. A imagem foi redimensionada para 1200 × 630 px (492677 bytes) e os metadados sociais foram incluídos. O build local gerou cinco rotas e os metadados foram verificados; SENTINEL emitiu **APPROVED WITH NOTES**. A publicação em produção e a inspeção visual independente permanecem pendentes; o parecer não equivale a aprovação humana.
+
+## MISSÃO 010.4.2 | Validação local pré-release
+
+Na migração de Orca para Codex Desktop, registrei as decisões CED-001 e CED-002, com parecer **APPROVED WITH NOTES**. As delegações nativas a SENTINEL e FORGE foram bem-sucedidas e o Git foi preservado. Os modelos e esforços efetivos não foram expostos. A aplicação dos arquivos TOML e dos hooks não foi comprovada; Orca permanece como alternativa de contingência. O histórico anterior de Orca foi preservado.
+
+O build Astro passou com cinco páginas em 4,21 s. SENTINEL verificou HTTP 200 nas cinco rotas, ausência de overflow no Edge a 320 e 1440 px e, nas quatro páginas localizadas, um único `main` e `h1`, textos alternativos e nomes de botões presentes. Os quatro primeiros passos de Tab alcançaram marca, Projetos, Experiência e Contato com contorno sólido. Com movimento reduzido, a rolagem usou `auto`.
+
+A automação CDP em perfil temporário observou a persistência do tema de claro para escuro e a troca de `/pt-br/` para `/en/` com posição de rolagem 687 → 687 e tema escuro mantido. Foram observados os eventos `ClientRouter` `before-preparation`, `after-swap` e `page-load`; o link para `/en/lilackeys/` funcionou. Os links externos tinham `target="_blank"` e `rel="noopener noreferrer"`.
+
+Os recursos locais `og-image.png` (492677 bytes), sitemap, robots e favicons responderam HTTP 200. Os logs observados continham apenas um aviso do Edge sobre imagens com carregamento tardio, sem exceções ou falhas de rede observadas.
+
+SENTINEL revisou o relato de navegação e não reproduziu os cliques sob a restrição de leitura. O parecer parcial foi **APPROVED WITH NOTES** para a validação local, sem achados bloqueantes confirmados. Nenhum defeito concreto foi confirmado e FORGE não foi acionado para correção. O aceite humano permanece pendente.
+
+Lighthouse não foi localizado. LCP, CLS e TBT não foram medidos. Permanecem pendentes a auditoria integral de contraste, o uso de leitor de tela, a inspeção visual ampla, os links externos reais e a prévia remota. A ferramenta web falhou inicialmente, mas a consulta HTTP pública autorizada posterior a `https://gufvr.vercel.app/` retornou 200 na raiz e nas quatro rotas localizadas. Em produção, `/og-image.png`, `/robots.txt` e `/sitemap.xml` retornaram 404. O resultado é compatível com uma branch ainda não integrada, sem comprovar essa causa. A busca no GitHub por SEO e `pre-release-seo` não encontrou resultados. O GET público sem autenticação a `api.github.com/repos/gufvr/portfolio/pulls/2` retornou 404, resposta que não distingue ausência de PR de falta de acesso. O estado do PR #2 segue não confirmado. Os resultados locais e da prévia local não comprovam publicação dessas mudanças em produção.
+
+`git ls-remote` confirmou as referências remotas da feature em `7c67f25` e de `main` em `d2a7413`, sem fetch. SENTINEL conferiu em `dist` que as quatro páginas localizadas contêm title, description, canonical próprio, hreflang recíproco e x-default, OG/Twitter e três favicons. O sitemap contém quatro URLs e o robots aponta para ele. A raiz redireciona e inclui canonical PT, title e imagem social, sem description, hreflang ou títulos e descrições OG/Twitter. Pelo propósito de redirecionamento, SENTINEL classificou a observação como **Informational/Low**, sem defeito confirmado.
+
+SENTINEL calculou o contraste estático WCAG das cores sólidas CSS `text`, `muted` e `accent` contra `bg` e `surface`. As 12 combinações superaram 4,5:1. Os mínimos foram 5,966:1 no tema claro (`muted`/`bg`) e 6,913:1 no escuro (`muted`/`surface`). O cálculo não cobre opacidade, imagens, estados ou renderização.
+
+Na análise estática de desempenho, SENTINEL registrou CSS de 12.066 B, JavaScript do ClientRouter de 17.324 B, HTML das homes PT/EN de 44.559/44.211 B e dos cases de 22.647/22.336 B. O PNG de métricas tem 1.705.746 B e usa carregamento tardio; o favicon PNG tem 460.231 B. A imagem OG de 492.677 B aparece somente nos metadados sociais. São bytes brutos, sem compressão. A folha de estilos e os scripts clássicos inline são potencialmente bloqueantes; o módulo é diferido. Não houve medição real de bloqueio ou LCP.
+
+Para medir manualmente quando Lighthouse estiver disponível, abro a prévia publicada ou executo `npm run preview` após o build e acesso a URL local informada. No Chrome ou Edge, abro DevTools → Lighthouse e executo as auditorias Mobile e Desktop em perfil sem extensões. Registro versão do navegador e do Lighthouse, ambiente, URL, LCP, CLS, TBT e relatório. Repito as execuções para observar variabilidade. Esses resultados são de laboratório; dados reais do CrUX dependem de disponibilidade e devem ser registrados separadamente. O procedimento permanece pendente e não foi executado nesta missão. Não exige instalação de dependências.
+
+## MISSÃO 010.4.3 | Validação do Preview
+
+Segundo o autor, o Preview do commit `ee3146f` ficou Ready em 6 s. `git ls-remote` confirmou a feature em `ee3146f` e `main` em `d2a7413`. O diff `7c67f25..ee3146f` contém apenas README e os dois documentos, sem alterações de código ou assets. A evidência anterior de build com cinco rotas permanece válida para o código daquele checkpoint.
+
+O autor reportou Lighthouse 13.6.0 Mobile no Preview, com Moto G Power e Slow 4G. Na segunda execução, informou Performance 95, Accessibility 100, Best Practices 100, SEO 69 e Agentic Browsing 2/2. FCP e LCP foram 1,0 s, TBT 260 ms, CLS 0 e Speed Index 1,0 s. A primeira execução teve Performance 78 e TBT 1010 ms. Na segunda, apenas Bitwarden foi informado. O Lighthouse relatou interferência de extensões, sem comprovar causalidade exclusiva para a variação.
+
+Em 28/12/2026, o autor forneceu resultados Desktop do Preview `ee3146f`, com Lighthouse 13.6.0, Chromium 159.0.0.0, Navigation e throttling personalizado. Na sessão normal, Performance, Accessibility e Best Practices foram 100, SEO 69 e Agentic Browsing 2/2. FCP e LCP foram 0,3 s, TBT 80 ms, CLS 0, Speed Index 0,5 s e houve 2 tarefas longas. Na sessão anônima, as pontuações foram 100/100/100/69 e Agentic Browsing 2/2. FCP e LCP foram 0,3 s, TBT 0 ms, CLS 0, Speed Index 0,4 s e houve 1 tarefa longa.
+
+São dados de laboratório fornecidos pelo autor, sem reprodução independente. A auditoria Mobile anterior não é diretamente equivalente. As diferenças observadas não podem ser atribuídas exclusivamente a extensões ou ao código.
+
+O SEO 69 foi atribuído ao `noindex` do Preview. A indexabilidade oficial deve ser verificada após a integração e publicação. O campo de aceite visual do Preview permanece sem resposta. A aprovação anterior da imagem social não cobre a aparência do Preview. O único critério obrigatório ainda pendente é o aceite visual explícito. O parecer permanece **BLOCKED** até esse aceite. As missões 011 e 012 continuam propostas pós-release, e as verificações pós-integração permanecem futuras.
+
+### Resolução do parecer da 010.4.3
+
+O autor confirmou explicitamente a inspeção visual e funcional do Preview `ee3146f`, a conferência do checklist e a ausência de problemas impeditivos no escopo. Concedeu o aceite. O bloqueio histórico acima fica preservado como registro da avaliação anterior.
+
+O parecer atual é **APPROVED** para o escopo do Preview. A evidência de build com cinco rotas e validação funcional local da 010.4.2 permanece aplicável, pois não houve alteração funcional desde então. Os resultados Lighthouse Mobile e Desktop são evidências de laboratório fornecidas pelo autor, sem reprodução independente. O aceite resolve a pendência visual e funcional registrada, sem ampliar a cobertura dos testes anteriores.
+
+A indexabilidade oficial e as verificações de produção ficam para após integração e publicação. Otimizações e verificações futuras não impedem o aceite deste escopo. As missões 011 e 012 permanecem propostas pós-release, sem início de implementação.

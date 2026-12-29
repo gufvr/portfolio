@@ -17,16 +17,16 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 
 - Segundo o autor, o ciclo 009 foi consolidado em seis commits. Antes da Missão 010, `main` estava sincronizada com `origin/main`, limpa no checkpoint `7283986`.
 - A revisão estática independente da 009.7.1 recebeu **APPROVED WITH NOTES**, sem defeitos confirmados. A cobertura de navegador reportada por FORGE não foi repetida por SENTINEL; voltar/avançar, Cmd no macOS, Alt-download e validações completas de case/CTA continuam pendentes.
-- A Missão 010 implementou localmente a timeline profissional e acadêmica bilíngue. SENTINEL emitiu **APPROVED WITH NOTES** em revisão estática independente, sem defeitos confirmados; não foi aprovação humana nem repetiu o build ou Edge reportados por FORGE. Tab sequencial e inspeção visual manual continuam pendentes.
-- O autor informa build em 3,03 s e cinco rotas; FORGE também reportou build de cinco rotas e checks aprovados.
+- As Missões 010.3, 010.4 e 010.4.1 estão concluídas localmente. Na 010.4.1, o build local gerou cinco rotas e os metadados foram verificados; SENTINEL emitiu **APPROVED WITH NOTES**.
+- O Preview foi reportado como Ready na 010.4.3. O autor forneceu auditorias Mobile e Desktop e confirmou a inspeção visual e funcional, a conferência do checklist e o aceite explícito, sem impedimentos no escopo. O sitemap é estático e exige manutenção manual quando as rotas mudarem.
 - Cypress e OpenAI Codex continuam textuais enquanto condições de marca e créditos não forem resolvidas. A definição das 787 instalações, avaliações do produto e 2 por cento sem atribuição de sistemas seguem sem confirmação.
 - Segundo o autor, o site está hospedado em [gufvr.vercel.app](https://gufvr.vercel.app/). A publicação das mudanças da Missão 010.3 não foi confirmada; a inspeção visual final do favicon em 16/32/48 px e a revisão independente permanecem pendentes.
 
 ## Próximas entregas
 
-- **Vercel Preview**. O autor informa que o site já está hospedado. A validação pré-release das mudanças atuais não foi confirmada; próxima entrega: conferir uma prévia publicada antes de propor release.
-- **Favicon e validação publicada**. Assets e referências locais implementados. Inspeção visual final em navegador nos tamanhos 16/32/48 px, revisão independente e validação pré-release das mudanças permanecem pendentes.
-- **011 Engineering Notes**. Status: futura proposta. Execução: não iniciada. Objetivo: definir um espaço para notas de engenharia e novos conteúdos.
+- **Validação publicada**. O Preview recebeu aceite do autor. A indexabilidade oficial e as verificações de produção permanecem futuras, após integração e publicação.
+- **011 Engineering Notes**. Pós-release, proposta sem implementação. Reavaliar finalidade, relevância, nomes PT-BR/EN, navegação, formato e conteúdo real antes de definir a entrega.
+- **012 Agentic AI Lab Expansion**. Pós-release, proposta sem implementação. Estudar ATLAS, especialistas, delegação, contexto, supervisão, governança, modelos e custos, experimentos, limites e migração como estudo de caso.
 
 ## Releases
 
@@ -54,7 +54,11 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 | 009 Ciclo Tech Stack, conteúdo e navegação | Entregas 009 a 009.7.1, consolidadas em seis commits segundo o autor | 009.7.1 **APPROVED WITH NOTES** em revisão estática independente; sem defeitos confirmados, com validações de navegador ainda pendentes. |
 | 010 Professional & Academic Timeline | Timeline bilíngue profissional e acadêmica | **APPROVED WITH NOTES** após revisão estática independente; build e Edge são evidências FORGE, não reexecutadas por SENTINEL. Tab sequencial e inspeção visual pendentes. |
 | 010.1 External Links Behavior | Links externos em nova guia com `noopener noreferrer` | FORGE reportou auditoria de 50 links nas cinco rotas; um caso Edge confirmou nova página externa e CTA interno na página atual. Inspeção visual e revisão independente pendentes. |
-| 010.3 Favicon | ICO regenerado com transparência e referências ICO/PNG versionadas como `v=3` | Build e sequência de três links nos cinco HTMLs aprovados/reportados. Composição em fundos claro/escuro mostrou baixo contraste do GF branco no claro e melhor leitura no escuro; teste no Edge e causa da ausência anterior não confirmados. Inspeção visual no navegador em 16/32/48 px, revisão independente e validação pré-release pendentes. Site hospedado em Vercel segundo o autor; publicação destas mudanças não confirmada. |
+| 010.3 Favicon | ICO regenerado com transparência e referências ICO/PNG versionadas como `v=3` | Concluída; inspeção visual no navegador em 16/32/48 px e validação publicada seguem pendentes. |
+| 010.4 SEO pré-release | Metadados, robots e sitemap estático | Concluída; SENTINEL verificou independentemente build e cinco páginas e emitiu **APPROVED WITH NOTES**. Sem navegador ou auditoria dedicada de acessibilidade/desempenho; imagem social própria e manutenção manual do sitemap pendentes. |
+| 010.4.1 Imagem social | Imagem social fornecida pelo autor, gerada com IA e aprovada; metadados sociais | Concluída localmente; build com cinco rotas e metadados verificados; SENTINEL **APPROVED WITH NOTES**. Produção e inspeção visual independente pendentes. |
+| 010.4.2 Validação pré-release | Build, navegação, temas e recursos locais | **APPROVED WITH NOTES** para validação local, com lacunas de acessibilidade, desempenho, inspeção visual e publicação. Aceite humano pendente. |
+| 010.4.3 Validação do Preview | Preview Ready e Lighthouse Mobile e Desktop reportados pelo autor | **APPROVED** para o escopo do Preview. O autor confirmou a inspeção visual e funcional, o checklist e o aceite explícito. Verificações de produção permanecem futuras. |
 
 A evidência detalhada, a autoria, os modelos, os diagnósticos, os testes e seus limites estão no [Development Log](development-log.md). A execução de uma missão não implica publicação.
 
