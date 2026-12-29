@@ -212,3 +212,17 @@ O autor confirmou explicitamente a inspeção visual e funcional do Preview `ee3
 O parecer atual é **APPROVED** para o escopo do Preview. A evidência de build com cinco rotas e validação funcional local da 010.4.2 permanece aplicável, pois não houve alteração funcional desde então. Os resultados Lighthouse Mobile e Desktop são evidências de laboratório fornecidas pelo autor, sem reprodução independente. O aceite resolve a pendência visual e funcional registrada, sem ampliar a cobertura dos testes anteriores.
 
 A indexabilidade oficial e as verificações de produção ficam para após integração e publicação. Otimizações e verificações futuras não impedem o aceite deste escopo. As missões 011 e 012 permanecem propostas pós-release, sem início de implementação.
+
+## Release v1.0.0 | Production Sign-off
+
+Segundo o autor, o PR #2 foi integrado e o deploy de produção do commit `58acc5d` ficou Ready em 6 s. O build gerou cinco páginas em 5,26 s. O Production Acceptance registrou 17/17, sem impedimentos visuais ou funcionais no escopo conferido. A consulta `git ls-remote --heads` executada por ATLAS nesta etapa mostrou somente `main` em `58acc5d`, após a remoção remota da feature.
+
+Em 28/12/2026, o autor forneceu resultados de laboratório do Lighthouse 13.6.0, Chromium 159, em aba anônima, para https://gufvr.vercel.app/pt-br/. Desktop registrou Performance 100, Accessibility 100, Best Practices 100, SEO 100 e Agentic Browsing 2/2. FCP e LCP foram 0,3 s, TBT 40 ms, CLS 0 e Speed Index 0,4 s. Mobile registrou 94, 100, 100, 100 e 2/2, respectivamente, com FCP e LCP de 1,1 s, TBT 300 ms, CLS 0 e Speed Index 1,1 s. Houve aviso sobre extensões, sem causalidade estabelecida. SEO 100 não garante indexação e Accessibility 100 não certifica conformidade WCAG.
+
+No LinkedIn Post Inspector, o autor observou a imagem recuperada, o título `Portfólio | Gustavo Favero` e o domínio reconhecido. O aviso editorial sobre a descrição de 100 caracteres não foi impeditivo.
+
+Registro o sign-off de prontidão como **APPROVED** para o escopo validado. Os resultados de produção são relatos do autor, sem reprodução independente nesta etapa. A release e a tag ainda não foram executadas e dependem de autorização humana específica. O ciclo pré-release está concluído; as propostas 011 e 012 permanecem pós-release, sem início de implementação.
+
+### Notas da release proposta
+
+O portfólio estático reúne versões PT-BR e EN, temas claro e escuro, navegação com suporte a movimento reduzido, projetos com destaque para LilacKeys, catálogo de tecnologias, trajetória profissional e acadêmica e Agentic AI Lab. Inclui links externos em nova guia, favicons e metadados sociais, sitemap e robots. Os limites históricos de testes e pareceres BLOCKED e APPROVED permanecem registrados nas missões anteriores.

@@ -20,11 +20,11 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 - As Missões 010.3, 010.4 e 010.4.1 estão concluídas localmente. Na 010.4.1, o build local gerou cinco rotas e os metadados foram verificados; SENTINEL emitiu **APPROVED WITH NOTES**.
 - O Preview foi reportado como Ready na 010.4.3. O autor forneceu auditorias Mobile e Desktop e confirmou a inspeção visual e funcional, a conferência do checklist e o aceite explícito, sem impedimentos no escopo. O sitemap é estático e exige manutenção manual quando as rotas mudarem.
 - Cypress e OpenAI Codex continuam textuais enquanto condições de marca e créditos não forem resolvidas. A definição das 787 instalações, avaliações do produto e 2 por cento sem atribuição de sistemas seguem sem confirmação.
-- Segundo o autor, o site está hospedado em [gufvr.vercel.app](https://gufvr.vercel.app/). A publicação das mudanças da Missão 010.3 não foi confirmada; a inspeção visual final do favicon em 16/32/48 px e a revisão independente permanecem pendentes.
+- O autor reportou o Production Acceptance **17/17**, deploy Ready e ausência de impedimentos visuais ou funcionais em [gufvr.vercel.app](https://gufvr.vercel.app/). O sign-off de prontidão está **APPROVED** para o escopo validado; a release e a tag aguardam autorização humana. Os limites das verificações anteriores permanecem no log.
 
 ## Próximas entregas
 
-- **Validação publicada**. O Preview recebeu aceite do autor. A indexabilidade oficial e as verificações de produção permanecem futuras, após integração e publicação.
+- **Release v1.0.0**. A validação de produção foi concluída segundo o autor. A criação da release e da tag aguarda autorização explícita.
 - **011 Engineering Notes**. Pós-release, proposta sem implementação. Reavaliar finalidade, relevância, nomes PT-BR/EN, navegação, formato e conteúdo real antes de definir a entrega.
 - **012 Agentic AI Lab Expansion**. Pós-release, proposta sem implementação. Estudar ATLAS, especialistas, delegação, contexto, supervisão, governança, modelos e custos, experimentos, limites e migração como estudo de caso.
 
@@ -33,7 +33,7 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 | Versão proposta | Conteúdo | Status |
 | --- | --- | --- |
 | v0.1.0 Initial Preview | Prévia inicial do portfólio | Proposta, não publicada. Depende de configurar a Vercel e validar a prévia. |
-| v1.0.0 Initial Public Release | Primeira release pública | Proposta, não publicada. Depende de validação publicada e decisão do autor. |
+| v1.0.0 Initial Public Release | Primeira release pública | Prontidão **APPROVED**; release e tag ainda não executadas, aguardando decisão do autor. |
 | v1.1.0 Engineering Notes | Engineering Notes e novos conteúdos | Proposta futura, não publicada e sem início de implementação. |
 
 ## Histórico de missões
@@ -59,6 +59,7 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 | 010.4.1 Imagem social | Imagem social fornecida pelo autor, gerada com IA e aprovada; metadados sociais | Concluída localmente; build com cinco rotas e metadados verificados; SENTINEL **APPROVED WITH NOTES**. Produção e inspeção visual independente pendentes. |
 | 010.4.2 Validação pré-release | Build, navegação, temas e recursos locais | **APPROVED WITH NOTES** para validação local, com lacunas de acessibilidade, desempenho, inspeção visual e publicação. Aceite humano pendente. |
 | 010.4.3 Validação do Preview | Preview Ready e Lighthouse Mobile e Desktop reportados pelo autor | **APPROVED** para o escopo do Preview. O autor confirmou a inspeção visual e funcional, o checklist e o aceite explícito. Verificações de produção permanecem futuras. |
+| Release v1.0.0 Production Sign-off | Integração, deploy e Production Acceptance reportados pelo autor | **APPROVED** para prontidão. Release e tag aguardam autorização. |
 
 A evidência detalhada, a autoria, os modelos, os diagnósticos, os testes e seus limites estão no [Development Log](development-log.md). A execução de uma missão não implica publicação.
 
