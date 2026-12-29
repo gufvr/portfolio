@@ -25,7 +25,8 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 ## Próximas entregas
 
 - **Validação publicada**. O autor informa que o site está hospedado; conferir a imagem social numa prévia publicada e fazer inspeção visual independente antes de propor release.
-- **011 Engineering Notes**. Status: futura proposta. Execução: não iniciada. Objetivo: definir um espaço para notas de engenharia e novos conteúdos.
+- **011 Engineering Notes**. Pós-release, proposta sem implementação. Reavaliar finalidade, relevância, nomes PT-BR/EN, navegação, formato e conteúdo real antes de definir a entrega.
+- **012 Agentic AI Lab Expansion**. Pós-release, proposta sem implementação. Estudar ATLAS, especialistas, delegação, contexto, supervisão, governança, modelos e custos, experimentos, limites e migração como estudo de caso.
 
 ## Releases
 
@@ -56,6 +57,7 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 | 010.3 Favicon | ICO regenerado com transparência e referências ICO/PNG versionadas como `v=3` | Concluída; inspeção visual no navegador em 16/32/48 px e validação publicada seguem pendentes. |
 | 010.4 SEO pré-release | Metadados, robots e sitemap estático | Concluída; SENTINEL verificou independentemente build e cinco páginas e emitiu **APPROVED WITH NOTES**. Sem navegador ou auditoria dedicada de acessibilidade/desempenho; imagem social própria e manutenção manual do sitemap pendentes. |
 | 010.4.1 Imagem social | Imagem social fornecida pelo autor, gerada com IA e aprovada; metadados sociais | Concluída localmente; build com cinco rotas e metadados verificados; SENTINEL **APPROVED WITH NOTES**. Produção e inspeção visual independente pendentes. |
+| 010.4.2 Validação pré-release | Build, navegação, temas e recursos locais | **APPROVED WITH NOTES** para validação local, com lacunas de acessibilidade, desempenho, inspeção visual e publicação. Aceite humano pendente. |
 
 A evidência detalhada, a autoria, os modelos, os diagnósticos, os testes e seus limites estão no [Development Log](development-log.md). A execução de uma missão não implica publicação.
 

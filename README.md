@@ -93,7 +93,7 @@ Escolhi uma stack relativamente enxuta para manter o projeto simples, sustentáv
 
 Este portfólio também faz parte da minha jornada de aprendizado em AI Agent Engineering.
 
-Durante seu desenvolvimento, utilizo o ATLAS, um ambiente de desenvolvimento agêntico que configurei sobre Orca ADE e OpenAI Codex.
+Durante seu desenvolvimento, utilizo o ATLAS, um ambiente de desenvolvimento agêntico que configurei inicialmente sobre Orca ADE e OpenAI Codex. A migração para Codex Desktop teve validação local de delegações nativas; Orca permanece como alternativa de contingência.
 
 Minha arquitetura é composta por um supervisor e seis especialistas:
 
