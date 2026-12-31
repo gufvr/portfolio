@@ -9,27 +9,84 @@ const { label } = Astro.props;
   <div class="showcase-panel"><slot /></div>
 </details>
 <script>
+  const disclosureGenerations = new WeakMap<HTMLDetailsElement, number>();
+  const motionPreference = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-reduced-motion: no-preference)')
+    : null;
+  const invalidateDisclosure = (details: HTMLDetailsElement) => {
+    const generation = (disclosureGenerations.get(details) ?? 0) + 1;
+    disclosureGenerations.set(details, generation);
+    return generation;
+  };
+  const cancelPanelAnimations = (panel: HTMLElement) => {
+    if (typeof panel.getAnimations === 'function') {
+      panel.getAnimations().forEach(animation => animation.cancel());
+    }
+  };
+  const clearPanelAnimationStyles = (panel: HTMLElement) => {
+    panel.style.height = '';
+    panel.style.opacity = '';
+    panel.style.overflow = '';
+  };
+  const settleDisclosure = (details: HTMLDetailsElement, panel: HTMLElement) => {
+    invalidateDisclosure(details);
+    const requestedExpanded = details.dataset.expanded === 'true';
+    cancelPanelAnimations(panel);
+    if (details.dataset.expanded !== undefined) details.open = requestedExpanded;
+    details.removeAttribute('data-expanded');
+    clearPanelAnimationStyles(panel);
+  };
+
+  const settleAllDisclosures = () => {
+    document.querySelectorAll<HTMLDetailsElement>('.showcase-disclosure[data-expanded]').forEach(details => {
+      const panel = details.querySelector<HTMLElement>('.showcase-panel');
+      if (panel) settleDisclosure(details, panel);
+    });
+  };
+  if (motionPreference) {
+    if (typeof motionPreference.addEventListener === 'function') {
+      motionPreference.addEventListener('change', event => {
+        if (!event.matches) settleAllDisclosures();
+      });
+    } else if (typeof motionPreference.addListener === 'function') {
+      motionPreference.addListener(event => {
+        if (!event.matches) settleAllDisclosures();
+      });
+    }
+  }
+
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
     const summary = event.target.closest<HTMLElement>('.showcase-disclosure > summary');
     const details = summary?.parentElement as HTMLDetailsElement | null;
     const panel = details?.querySelector<HTMLElement>('.showcase-panel');
     if (!summary || !details || !panel) return;
-    event.preventDefault();
-    const opening = details.dataset.expanded !== 'true';
-    details.dataset.expanded = String(opening);
-    const current = panel.getBoundingClientRect().height;
-    panel.getAnimations().forEach(animation => animation.cancel());
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      details.open = opening;
-      panel.style.height = '';
-      panel.style.opacity = '';
+    const supportsDisclosureMotion =
+      typeof panel.animate === 'function' &&
+      typeof panel.getAnimations === 'function' &&
+      motionPreference?.matches === true;
+    if (!supportsDisclosureMotion) {
+      settleDisclosure(details, panel);
       return;
     }
+    const currentlyExpanded = details.dataset.expanded === undefined
+      ? details.open
+      : details.dataset.expanded === 'true';
+    const opening = !currentlyExpanded;
+    const current = panel.getBoundingClientRect().height;
+    const generation = invalidateDisclosure(details);
+    cancelPanelAnimations(panel);
+    event.preventDefault();
+    details.dataset.expanded = String(opening);
     if (opening) details.open = true;
     const target = opening ? panel.scrollHeight : 0;
     panel.style.overflow = 'hidden';
     const animation = panel.animate([{ height: current + 'px', opacity: current ? 1 : 0 }, { height: target + 'px', opacity: opening ? 1 : 0 }], { duration: 400, easing: 'cubic-bezier(.22,1,.36,1)' });
-    animation.onfinish = () => { if (!opening) details.open = false; panel.style.height = ''; panel.style.opacity = ''; panel.style.overflow = ''; };
+    animation.onfinish = () => {
+      if (disclosureGenerations.get(details) !== generation) return;
+      if (!opening) details.open = false;
+      details.removeAttribute('data-expanded');
+      clearPanelAnimationStyles(panel);
+    };
   });
 </script>

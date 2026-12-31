@@ -1,54 +1,48 @@
 # Gustavo Favero | Portfolio
 
-Meu espaço na internet para compartilhar projetos, experimentos, aprendizados e minha evolução profissional em tecnologia.
+My personal space on the web to share projects, explore new technologies, document what I learn, and showcase my growth in tech.
 
-Desenvolvido com Astro, TypeScript e CSS nativo, com foco em simplicidade, acessibilidade e manutenção.
+This portfolio evolves alongside my interests and professional journey. It's a place to experiment, build, and turn what I learn into something practical.
 
-[**Acessar portfólio**](https://gufvr.vercel.app/) · [**Release v1.0.0**](https://github.com/gufvr/portfolio/releases/tag/v1.0.0)
+Built with Astro, TypeScript, and CSS, with a focus on simplicity, accessibility, and a thoughtful user experience.
 
-## Stack
+**[Visit my portfolio](https://gufvr.vercel.app/en/)** · [Releases](https://github.com/gufvr/portfolio/releases)
+
+## Tech Stack
 
 Astro · TypeScript · CSS · Node.js · Vercel
 
-## Funcionalidades
+## Features
 
-- Interface bilíngue (PT-BR e EN).
-- Temas claro e escuro com persistência de preferência.
-- Navegação contextual entre idiomas.
-- Design responsivo e suporte a movimento reduzido.
-- Projetos e estudos de caso.
-- Timeline profissional e acadêmica.
+- English and Brazilian Portuguese language support.
+- Light and dark themes with saved preferences.
+- Responsive design.
+- Custom design system.
+- Smooth animations with reduced motion support.
+- Personal projects and case studies.
+- Professional and academic journey.
 - Agentic AI Lab.
-- SEO e metadados sociais.
+- SEO and social sharing support.
 
-## Desenvolvimento agêntico
+## Building with AI
 
-O desenvolvimento deste projeto utiliza o **ATLAS**, minha arquitetura de orquestração de agentes de IA, composta por um supervisor e seis especialistas.
+Part of this project's development involves **ATLAS**, my personal experiment with AI-assisted software development.
 
-Utilizo o Codex Desktop como ambiente principal para explorar delegação de tarefas, revisão independente, gerenciamento de contexto e desenvolvimento assistido por IA, com supervisão humana.
+ATLAS brings together a supervisor and six specialized AI agents to help with planning, development, research, code review, and documentation.
 
-## Executando localmente
+Through this approach, I explore how AI can support the development process while keeping human judgment, learning, and decision-making at the center.
 
-Pré-requisitos: Node.js compatível com o projeto, npm e Git.
-```bash
-git clone https://github.com/gufvr/portfolio.git
-cd portfolio
-npm ci
-npm run dev
-```
+## Documentation
 
-Build de produção e visualização local:
-```arduino
-npm run build
-npm run preview
-```
+- [Design System](DESIGN_SYSTEM.md)
+- [Roadmap](docs/roadmap.md)
+- [Development Log](docs/development-log.md)
+- [Asset Credits](docs/asset-credits.md)
 
-## Documentação
+## Connect
 
-- Roadmap
-- Development Log
-- Asset Credits
+[LinkedIn](https://www.linkedin.com/in/gufvr/) · [GitHub](https://github.com/gufvr)
 
-## Contato
+---
 
-[LinkedIn](https://www.linkedin.com/in/gufvr/) · [GitHub](https://github.com/gufvr) · [Portfolio](https://gufvr.vercel.app/)
+Always learning. Always building.

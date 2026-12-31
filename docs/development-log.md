@@ -234,3 +234,45 @@ Na consulta remota de 30/12/2026, a API do GitHub confirmou `main` em `d36f190`,
 ### Notas da release proposta
 
 O portfólio estático reúne versões PT-BR e EN, temas claro e escuro, navegação com suporte a movimento reduzido, projetos com destaque para LilacKeys, catálogo de tecnologias, trajetória profissional e acadêmica e Agentic AI Lab. Inclui links externos em nova guia, favicons e metadados sociais, sitemap e robots. Os limites históricos de testes e pareceres BLOCKED e APPROVED permanecem registrados nas missões anteriores.
+
+## MISSÃO 010.5 | Motion Foundations
+
+No checkpoint local `feat/motion-foundations` / `7bc45c0`, as fases A e B cobriram a fundação e o refinamento de motion. O autor relatou aceite humano do resultado. SENTINEL examinou estaticamente o diff e emitiu **APPROVED WITH NOTES**. Também foi relatado build com cinco rotas; não o reexecutei nesta etapa documental. Não houve inspeção de browser nem teste da presença ou ausência de WAAPI, portanto as conclusões de fallback e concorrência abaixo são leitura estática, não validação dinâmica.
+
+Os três refinamentos registrados são:
+
+1. Transições gerais de controles, foco e estados hover/active foram limitadas a `prefers-reduced-motion: no-preference`; regras de `reduce` removem transições e transformação ativa. Page transitions e lightbox também só animam com movimento permitido.
+2. `ShowcaseDisclosure` conserva o comportamento nativo de `<details>/<summary>` e aprimora a abertura com WAAPI somente quando `animate`, `getAnimations` e `no-preference` estão disponíveis. O caminho sem esses recursos permanece sem animação e usa o estado nativo.
+3. A sequência de abertura/fechamento do showcase invalida a geração anterior, cancela animações correntes e limpa estilos temporários no assentamento. O disclosure de métricas usa a transição CSS de `details::details-content` apenas sob `@supports` e movimento permitido, preservando o comportamento nativo como fallback.
+
+A leitura de `src/styles/global.css` confirmou que os valores-base dos tokens de motion no HEAD e no worktree são iguais: `--page-fade-out: 250ms`, `--page-fade-in: 450ms`, `--page-blur: 6px`, `--page-shift: 8px`, `--page-easing: cubic-bezier(0.22,1,0.36,1)`, `--micro-duration: 300ms`, `--micro-easing: cubic-bezier(0.22,1,0.36,1)`, `--lightbox-open: 400ms`, `--lightbox-close: 300ms` e `--lightbox-ease: cubic-bezier(.22,1,.36,1)`. ShowcaseDisclosure usa 400 ms e `cubic-bezier(.22,1,.36,1)` diretamente em WAAPI; o chevron do showcase e o de métricas usam 400 ms com `--micro-easing`. Os keyframes do backdrop da lightbox usam `ease`.
+
+O pedido de modelo/esforço foi `gpt-6-luna` / `Medium`; o runtime efetivo informado para esta etapa é `gpt-6-luna` / `Low`. Phase C segue como próxima fase proposta, sem início de implementação. As missões 011 e 012 continuam no backlog e a v1.1.0 segue proposta, não publicada.
+
+No início desta etapa documental, o worktree já continha alterações locais em `src/components/ImageLightbox.astro`, `src/components/LilacMetrics.astro`, `src/components/ShowcaseDisclosure.astro` e `src/styles/global.css`; foram preservadas e não modificadas por esta tarefa. As alterações desta etapa limitam-se a `DESIGN_SYSTEM.md`, `docs/roadmap.md` e este log.
+
+### Phase C | Advanced motion and scroll interactions
+
+No estado observado em `feat/motion-foundations`, HEAD `b9005cc`, há alterações em `src/layouts/Layout.astro`, `src/styles/global.css` e o novo `src/scripts/section-reveal.ts`. O autor relata aceite em localhost dos seis critérios desta fase; não recebi uma enumeração dos critérios e não os trato como validação independente. A leitura estática desta etapa conferiu os seletores, estados, stagger e limpeza de ciclo de página. Não executei browser, não reproduzi os seis critérios e não confirmei suporte real a IntersectionObserver. Não há resultado de build específico de Phase C nesta etapa documental.
+
+O script é importado pelo `Layout.astro`. Na `main`, alvos são as seções de primeiro nível exceto `#projects`; dentro de `#journey`, cada `.timeline-entry`; dentro de `#tech-stack`, cada `.tech-group`. Nas demais seções, são os filhos diretos `.row` quando existirem; se não houver rows, a própria seção. O CSS reage aos estados `data-section-reveal="pending"`, `visible` e `immediate`: o estado pending usa opacidade `.38` e `translateY(10px)`, visible usa opacidade 1 e posição zero, e immediate usa apresentação normal sem transição.
+
+O stagger aplica `--section-reveal-delay` em incrementos de 70 ms e limita o índice a 3, portanto os valores são 0, 70, 140 e no máximo 210 ms. A duração vem de `--micro-duration: 300ms` e o easing de `--micro-easing: cubic-bezier(0.22,1,0.36,1)`. O maior atraso somado à duração permite até 510 ms entre a mudança para visible e o fim da transição do alvo mais atrasado. O alvo que recebe foco passa a immediate, retirando atraso e transição.
+
+A inicialização exige `window.matchMedia('(prefers-reduced-motion: no-preference)')` correspondente e `IntersectionObserver`. Sem JavaScript executado, sem `matchMedia`, sem IntersectionObserver ou com preferência por movimento reduzido, os atributos não são adicionados e o conteúdo fica visível sem reveal animado. Em `astro:before-swap`, a limpeza desconecta o observer, remove o listener de foco, apaga os atributos e a propriedade de delay e solta as referências aos alvos. `astro:page-load` inicia a página seguinte; a inicialização também cobre o carregamento inicial. Uma mudança para movimento reduzido limpa a página; o retorno para `no-preference` sem navegação não reinicia o observer até o próximo `astro:page-load`.
+
+O registro dos seis critérios aceitos é relato do autor. A validação desta etapa foi somente leitura estática; browser e comportamento real sob ausência das APIs permanecem não verificados. O pedido de modelo para a implementação de Phase C não veio especificado nas evidências recebidas; o runtime efetivo desta etapa SCRIBE é `gpt-6-luna` / `Low`. Phase D não foi iniciada. O backlog 011/012 permanece preservado, e v1.1.0 continua não publicada.
+
+## Back-to-top navigation
+
+No estado observado em `feat/motion-foundations`, HEAD `dc63265`, o controle novo `src/components/BackToTop.astro` foi ligado pelo `src/layouts/Layout.astro`, junto com um `id="page-top"` na marca. Home e Case usam esse layout nas versões PT-BR e EN, totalizando quatro rotas localizadas; a raiz é um redirect e não inclui o componente. O componente apresenta um link com `href="#page-top"`, rótulo “Voltar ao topo” ou “Back to top”, e SVG marcado `aria-hidden`.
+
+Em `src/styles/global.css`, o controle é fixo a `20px + safe-area-inset-right/bottom`, z-index 10, dimensões 44 × 44 px, borda de 1 px, raio 999 px, `--line`, `--surface` e `--text`; o SVG mede 22 × 22 px. O limiar de visibilidade é `window.scrollY >= 400`, e foco mantém o link visível. Hover usa `--accent`; active reduz a escala a `.96`. Com `prefers-reduced-motion: no-preference`, opacity, transform, color, background e border transitam por `--micro-duration: 300ms` e `--micro-easing: cubic-bezier(0.22,1,0.36,1)`. Em `reduce`, transições e escala active são removidas; o contorno de foco de 2 px, `--accent`, offset de 4 px permanece.
+
+O handler só intercepta clique não prevenido, do botão primário, sem Ctrl/Meta/Shift/Alt, cujo alvo pertence ao link. Se a preferência é reduzir movimento, `matchMedia` não existe ou a página já está no topo, usa scroll instantâneo; nos demais casos usa scroll suave. Com o link focado e suporte a `scrollend`, aguarda o fim do scroll e então move o foco para o primeiro `main h1`. Se esse heading ainda não tiver tabindex, adiciona `-1` temporariamente e remove no blur. Sem `scrollend`, não agenda a transferência depois do scroll suave. Sem JavaScript, a classe de aprimoramento não é aplicada: o link continua visível e a âncora nativa continua disponível.
+
+Visibilidade é atualizada em scroll passivo, focusin/focusout, resize e `astro:page-load`. Antes de troca do `ClientRouter`, a espera por `scrollend` é removida. Teclado, wheel, touch, pointerdown fora do controle e a mudança de preferência para `reduce` também interrompem e limpam o estado pendente; no último caso, o scroll restante é imediato. Os filtros de evento e o retorno/temporização do foco foram inspecionados estaticamente, sem reproduzir combinações especializadas em browser.
+
+Conforme o registro fornecido para esta etapa, SENTINEL emitiu **APPROVED** para revisão estática. O build com cinco rotas foi relatado, não executado por SCRIBE nesta etapa. O autor confirmou funcionamento geral em localhost; isso não comprova os cenários especializados de scroll, eventos, foco, leitor de tela ou movimento reduzido. A Hero permaneceu inalterada. Spotlight não foi implementado nem rejeitado e continua sem decisão de escopo. Não houve inclusão de dependências.
+
+O modelo solicitado para a implementação não consta no handoff recebido; o runtime efetivo desta etapa SCRIBE é `gpt-6-luna` / `Low`. As missões 011 e 012 permanecem no backlog; v1.1.0 não foi publicada.
