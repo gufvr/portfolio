@@ -28,13 +28,28 @@ const distributions = [
   .lilac-metrics > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: .25rem; min-width: 0; }
   .lilac-metrics dd:not(.metric-detail) { margin: 0; white-space: nowrap; font-size: clamp(1rem, 1.4vw, 1.5rem); }
   .lilac-metrics dd.metric-detail { margin: 0; font-size: .8rem; font-weight: normal; color: var(--muted); }
-  .impact-details summary { display: flex; align-items: center; gap: .6rem; cursor: pointer; color: var(--accent); list-style: none; transition: color .2s ease; }
+  .impact-details summary { display: flex; align-items: center; gap: .6rem; cursor: pointer; color: var(--accent); list-style: none; }
   .impact-details summary::-webkit-details-marker { display: none; }
   .impact-details summary::marker { content: ''; }
   .impact-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .impact-details summary:hover { color: var(--text); }
-  .impact-chevron { display: inline-block; transition: transform 400ms cubic-bezier(.22,1,.36,1); }
+  .impact-chevron { display: inline-block; }
   .impact-details[open] .impact-chevron { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+      .impact-details { interpolate-size: allow-keywords; }
+      .impact-details::details-content {
+        height: 0;
+        opacity: 0;
+        overflow: clip;
+        transition:
+          content-visibility var(--micro-duration) allow-discrete,
+          height var(--micro-duration) var(--micro-easing),
+          opacity var(--micro-duration) var(--micro-easing);
+      }
+      .impact-details[open]::details-content { height: auto; opacity: 1; }
+    }
+  }
   .distribution-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); align-items: start; gap: 1rem; margin: 1rem 0; }
   .distribution-group { min-width: 0; padding: 0; border: 0; }
   .distribution-group h4 { margin: 0 0 .75rem; }
@@ -44,5 +59,9 @@ const distributions = [
   .distribution-label span:first-child { min-width: 0; overflow-wrap: anywhere; }
   .distribution-track { height: 5px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); margin-top: .35rem; overflow: hidden; }
   .distribution-fill { height: 100%; background: var(--accent); border-radius: inherit; }
+  @media (prefers-reduced-motion: no-preference) {
+    .impact-details summary { transition: color var(--micro-duration) var(--micro-easing); }
+    .impact-chevron { transition: transform 400ms var(--micro-easing); }
+  }
   @media (prefers-reduced-motion: reduce) { .impact-details summary, .impact-chevron { transition: none; } }
 </style>

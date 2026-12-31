@@ -17,7 +17,7 @@
       document.documentElement.style.overflow = oldOverflow;
       if (restore && opener?.isConnected) opener.focus();
     };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+    if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) finish();
     else {
       const animations = dialog.getAnimations().filter((animation) =>
         animation instanceof CSSAnimation && animation.animationName === 'lightbox-out'

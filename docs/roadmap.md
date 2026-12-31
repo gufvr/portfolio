@@ -22,6 +22,7 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 - Cypress e OpenAI Codex continuam textuais enquanto condições de marca e créditos não forem resolvidas. A definição das 787 instalações, avaliações do produto e 2 por cento sem atribuição de sistemas seguem sem confirmação.
 - O autor reportou o Production Acceptance **17/17**, deploy Ready e ausência de impedimentos visuais ou funcionais em [gufvr.vercel.app](https://gufvr.vercel.app/). A API pública do GitHub confirma a publicação v1.0.0 em 28/12/2026, horário de Brasília; as métricas Lighthouse e o aceite de produção continuam identificados como relatos do autor.
 - A tag local `v1.0.0` aponta para `aa624e5`. O GitHub confirma o PR #3 integrado em `main` no merge `d36f190`; a cópia local de `main` continua em `aa624e5` e está dois commits atrás. Não atualizei referências locais.
+- A Missão 010.5 Motion Foundations concluiu as fases A e B, com três refinamentos de motion e aceite humano relatado pelo autor. SENTINEL emitiu **APPROVED WITH NOTES** após revisão estática; o build de cinco rotas foi relatado, mas browser e suporte/ausência de WAAPI não foram testados. Phase C permanece planejada e não iniciada; v1.1.0 não foi publicada.
 
 ## Próximas entregas
 
@@ -59,6 +60,7 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 | 010.4.1 Imagem social | Imagem social fornecida pelo autor, gerada com IA e aprovada; metadados sociais | Concluída localmente; build com cinco rotas e metadados verificados; SENTINEL **APPROVED WITH NOTES**. Produção e inspeção visual independente pendentes. |
 | 010.4.2 Validação pré-release | Build, navegação, temas e recursos locais | **APPROVED WITH NOTES** para validação local, com lacunas de acessibilidade, desempenho, inspeção visual e publicação. Aceite humano pendente. |
 | 010.4.3 Validação do Preview | Preview Ready e Lighthouse Mobile e Desktop reportados pelo autor | **APPROVED** para o escopo do Preview. O autor confirmou a inspeção visual e funcional, o checklist e o aceite explícito. Verificações de produção permanecem futuras. |
+| 010.5 Motion Foundations | Fases A/B: refinamento de transições e disclosures com fallback e tratamento de concorrência | **APPROVED WITH NOTES** por SENTINEL após revisão estática; build de cinco rotas relatado e aceite humano relatado. Browser e WAAPI não testados. Phase C não iniciada. |
 | Release v1.0.0 Production Sign-off | Integração, deploy e Production Acceptance reportados pelo autor | **APPROVED** para prontidão. Release e tag aguardam autorização. |
 
 A evidência detalhada, a autoria, os modelos, os diagnósticos, os testes e seus limites estão no [Development Log](development-log.md). A execução de uma missão não implica publicação.

@@ -32,7 +32,7 @@ Não há um site externo declarado como fonte visual. As referências verificáv
 - `src/styles/global.css`: tokens, tipografia, layout, temas, foco, grid, movimento e regras de movimento reduzido.
 - `src/layouts/Layout.astro`: estrutura global, tema, idioma, ClientRouter e metadados.
 - `src/layouts/Home.astro` e `src/layouts/Case.astro`: composição da home e do estudo de caso; transições compartilhadas do LilacKeys.
-- `src/components/ShowcaseDisclosure.astro`: apresentação expansível com elemento nativo `details` e fallback sem animação.
+- `src/components/ShowcaseDisclosure.astro`: apresentação expansível com elemento nativo `details`, aprimoramento opcional por WAAPI e fallback nativo sem animação.
 - `src/components/LilacMetrics.astro`, `ThemeImage.astro`, `ImageLightbox.astro`, `JourneyTimeline.astro` e `TechnologyBadge.astro`: componentes de conteúdo e apresentação.
 - `docs/development-log.md`: evidências históricas, baselines, autoria e limites dos checks. Relatos Lighthouse não substituem medições reproduzidas.
 
@@ -61,9 +61,12 @@ Outras medidas atuais:
 ## Motion e fallback
 
 - `ClientRouter` coordena a troca de páginas. Home e case compartilham `lilackeys-surface`, `lilackeys-title` e `lilackeys-image` por `transition:name`.
-- Tokens de página incluem saída de 250 ms, entrada de 450 ms, blur de 6 px, deslocamento de 8 px e easing `cubic-bezier(0.22,1,0.36,1)`. Microinterações usam 300 ms; a lightbox abre em 400 ms e fecha em 300 ms.
-- O `ShowcaseDisclosure` abre com a semântica nativa de `details`; com movimento permitido, anima altura e opacidade por 400 ms. Com `prefers-reduced-motion: reduce`, atualiza `open` sem animação.
-- A lightbox e transições de página removem animações quando o usuário pede movimento reduzido. Conteúdo, controles e hierarquia precisam continuar utilizáveis se View Transitions ou animações não estiverem disponíveis.
+- Os tokens de página em `global.css` são `--page-fade-out: 250ms`, `--page-fade-in: 450ms`, `--page-blur: 6px`, `--page-shift: 8px` e `--page-easing: cubic-bezier(0.22,1,0.36,1)`. A saída usa os tokens de duração e easing; entrada e saída usam blur e deslocamento nos keyframes. As regras só animam com `prefers-reduced-motion: no-preference` e são desligadas para `reduce`.
+- Microinterações usam `--micro-duration: 300ms` e `--micro-easing: cubic-bezier(0.22,1,0.36,1)`. Links e botões recebem transições de cor, fundo e borda; controles selecionados também transitam filtro e transformação. Hover muda borda/cor dos controles, o summary para `var(--text)` e a imagem para brilho; os controles selecionados encolhem em `:active`. O foco permanece indicado por contorno visível.
+- A lightbox usa `--lightbox-open: 400ms`, `--lightbox-close: 300ms` e `--lightbox-ease: cubic-bezier(.22,1,.36,1)` na animação do diálogo. As animações do backdrop usam o easing CSS `ease`. Elas só são aplicadas com movimento permitido e ficam sem animação com `reduce`.
+- `ShowcaseDisclosure` mantém `<details>/<summary>` como comportamento e semântica base. Se `panel.animate`, `panel.getAnimations` e `no-preference` estiverem disponíveis, usa WAAPI para altura e opacidade por 400 ms com `cubic-bezier(.22,1,.36,1)`. Sem essas condições, deixa o controle nativo abrir ou fechar sem animação. O componente invalida a geração anterior e cancela animações concorrentes antes de uma nova transição; ao terminar, limpa os estilos temporários. A mudança de preferência para movimento reduzido também assenta disclosures pendentes.
+- O disclosure das métricas usa `--micro-duration` e `--micro-easing` para altura e opacidade apenas quando `details::details-content` e `interpolate-size: allow-keywords` são suportados e o movimento é permitido. Sem suporte, permanece o disclosure nativo; com movimento reduzido, não há transição. Os chevrons usam 400 ms e `--micro-easing`.
+- Conteúdo, controles e hierarquia continuam utilizáveis sem View Transitions, sem WAAPI ou com movimento reduzido. Os fallbacks acima foram conferidos estaticamente; esta conferência não comprova comportamento em navegador. Propostas de motion para fases futuras devem ser identificadas como propostas e não como comportamento atual.
 - Movimento não substitui rótulos nem estado acessível. Controles mantêm foco visível e o `summary` continua operável por teclado.
 
 ## Acessibilidade, desempenho e governança

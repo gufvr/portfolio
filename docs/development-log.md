@@ -234,3 +234,19 @@ Na consulta remota de 30/12/2026, a API do GitHub confirmou `main` em `d36f190`,
 ### Notas da release proposta
 
 O portfólio estático reúne versões PT-BR e EN, temas claro e escuro, navegação com suporte a movimento reduzido, projetos com destaque para LilacKeys, catálogo de tecnologias, trajetória profissional e acadêmica e Agentic AI Lab. Inclui links externos em nova guia, favicons e metadados sociais, sitemap e robots. Os limites históricos de testes e pareceres BLOCKED e APPROVED permanecem registrados nas missões anteriores.
+
+## MISSÃO 010.5 | Motion Foundations
+
+No checkpoint local `feat/motion-foundations` / `7bc45c0`, as fases A e B cobriram a fundação e o refinamento de motion. O autor relatou aceite humano do resultado. SENTINEL examinou estaticamente o diff e emitiu **APPROVED WITH NOTES**. Também foi relatado build com cinco rotas; não o reexecutei nesta etapa documental. Não houve inspeção de browser nem teste da presença ou ausência de WAAPI, portanto as conclusões de fallback e concorrência abaixo são leitura estática, não validação dinâmica.
+
+Os três refinamentos registrados são:
+
+1. Transições gerais de controles, foco e estados hover/active foram limitadas a `prefers-reduced-motion: no-preference`; regras de `reduce` removem transições e transformação ativa. Page transitions e lightbox também só animam com movimento permitido.
+2. `ShowcaseDisclosure` conserva o comportamento nativo de `<details>/<summary>` e aprimora a abertura com WAAPI somente quando `animate`, `getAnimations` e `no-preference` estão disponíveis. O caminho sem esses recursos permanece sem animação e usa o estado nativo.
+3. A sequência de abertura/fechamento do showcase invalida a geração anterior, cancela animações correntes e limpa estilos temporários no assentamento. O disclosure de métricas usa a transição CSS de `details::details-content` apenas sob `@supports` e movimento permitido, preservando o comportamento nativo como fallback.
+
+A leitura de `src/styles/global.css` confirmou que os valores-base dos tokens de motion no HEAD e no worktree são iguais: `--page-fade-out: 250ms`, `--page-fade-in: 450ms`, `--page-blur: 6px`, `--page-shift: 8px`, `--page-easing: cubic-bezier(0.22,1,0.36,1)`, `--micro-duration: 300ms`, `--micro-easing: cubic-bezier(0.22,1,0.36,1)`, `--lightbox-open: 400ms`, `--lightbox-close: 300ms` e `--lightbox-ease: cubic-bezier(.22,1,.36,1)`. ShowcaseDisclosure usa 400 ms e `cubic-bezier(.22,1,.36,1)` diretamente em WAAPI; o chevron do showcase e o de métricas usam 400 ms com `--micro-easing`. Os keyframes do backdrop da lightbox usam `ease`.
+
+O pedido de modelo/esforço foi `gpt-6-luna` / `Medium`; o runtime efetivo informado para esta etapa é `gpt-6-luna` / `Low`. Phase C segue como próxima fase proposta, sem início de implementação. As missões 011 e 012 continuam no backlog e a v1.1.0 segue proposta, não publicada.
+
+No início desta etapa documental, o worktree já continha alterações locais em `src/components/ImageLightbox.astro`, `src/components/LilacMetrics.astro`, `src/components/ShowcaseDisclosure.astro` e `src/styles/global.css`; foram preservadas e não modificadas por esta tarefa. As alterações desta etapa limitam-se a `DESIGN_SYSTEM.md`, `docs/roadmap.md` e este log.
