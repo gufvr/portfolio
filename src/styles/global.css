@@ -47,6 +47,17 @@ h2{font-size:var(--type-h2);line-height:1.15}h3{font-size:var(--type-h3)}
 }
 .controls a:hover,.controls button:hover{border-color:var(--accent);color:var(--accent)}
 .hero-actions .primary-action:hover{background:var(--accent);border-color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+  [data-section-reveal]{
+    transition:
+      opacity var(--micro-duration) var(--micro-easing),
+      transform var(--micro-duration) var(--micro-easing);
+    transition-delay:var(--section-reveal-delay,0ms);
+  }
+  [data-section-reveal="pending"]{opacity:.38;transform:translateY(10px)}
+  [data-section-reveal="visible"]{opacity:1;transform:translateY(0)}
+  [data-section-reveal="immediate"]{opacity:1;transform:none;transition:none;transition-delay:0ms}
+}
 ::view-transition-old(root){animation-duration:var(--page-fade-out);animation-timing-function:var(--page-easing)}
 ::view-transition-new(root){animation-duration:var(--page-fade-in);animation-timing-function:var(--page-easing)}
 ::view-transition-old(top),::view-transition-new(top){animation:none}
