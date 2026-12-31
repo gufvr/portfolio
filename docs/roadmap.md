@@ -20,11 +20,11 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 - As Missões 010.3, 010.4 e 010.4.1 estão concluídas localmente. Na 010.4.1, o build local gerou cinco rotas e os metadados foram verificados; SENTINEL emitiu **APPROVED WITH NOTES**.
 - O Preview foi reportado como Ready na 010.4.3. O autor forneceu auditorias Mobile e Desktop e confirmou a inspeção visual e funcional, a conferência do checklist e o aceite explícito, sem impedimentos no escopo. O sitemap é estático e exige manutenção manual quando as rotas mudarem.
 - Cypress e OpenAI Codex continuam textuais enquanto condições de marca e créditos não forem resolvidas. A definição das 787 instalações, avaliações do produto e 2 por cento sem atribuição de sistemas seguem sem confirmação.
-- O autor reportou o Production Acceptance **17/17**, deploy Ready e ausência de impedimentos visuais ou funcionais em [gufvr.vercel.app](https://gufvr.vercel.app/). O sign-off de prontidão está **APPROVED** para o escopo validado; a release e a tag aguardam autorização humana. Os limites das verificações anteriores permanecem no log.
+- O autor reportou o Production Acceptance **17/17**, deploy Ready e ausência de impedimentos visuais ou funcionais em [gufvr.vercel.app](https://gufvr.vercel.app/). A API pública do GitHub confirma a publicação v1.0.0 em 28/12/2026, horário de Brasília; as métricas Lighthouse e o aceite de produção continuam identificados como relatos do autor.
+- A tag local `v1.0.0` aponta para `aa624e5`. O GitHub confirma o PR #3 integrado em `main` no merge `d36f190`; a cópia local de `main` continua em `aa624e5` e está dois commits atrás. Não atualizei referências locais.
 
 ## Próximas entregas
 
-- **Release v1.0.0**. A validação de produção foi concluída segundo o autor. A criação da release e da tag aguarda autorização explícita.
 - **011 Engineering Notes**. Pós-release, proposta sem implementação. Reavaliar finalidade, relevância, nomes PT-BR/EN, navegação, formato e conteúdo real antes de definir a entrega.
 - **012 Agentic AI Lab Expansion**. Pós-release, proposta sem implementação. Estudar ATLAS, especialistas, delegação, contexto, supervisão, governança, modelos e custos, experimentos, limites e migração como estudo de caso.
 
@@ -33,7 +33,7 @@ Evoluo um portfólio estático em Astro e TypeScript, com CSS nativo, conteúdo 
 | Versão proposta | Conteúdo | Status |
 | --- | --- | --- |
 | v0.1.0 Initial Preview | Prévia inicial do portfólio | Proposta, não publicada. Depende de configurar a Vercel e validar a prévia. |
-| v1.0.0 Initial Public Release | Primeira release pública | Prontidão **APPROVED**; release e tag ainda não executadas, aguardando decisão do autor. |
+| v1.0.0 Initial Public Release | Primeira release pública | Publicada em 28/12/2026 (BRT); publicação confirmada pela API do GitHub. O aceite de produção 17/17 e Lighthouse foram informados pelo autor. |
 | v1.1.0 Engineering Notes | Engineering Notes e novos conteúdos | Proposta futura, não publicada e sem início de implementação. |
 
 ## Histórico de missões

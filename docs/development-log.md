@@ -193,6 +193,12 @@ Na análise estática de desempenho, SENTINEL registrou CSS de 12.066 B, JavaScr
 
 Para medir manualmente quando Lighthouse estiver disponível, abro a prévia publicada ou executo `npm run preview` após o build e acesso a URL local informada. No Chrome ou Edge, abro DevTools → Lighthouse e executo as auditorias Mobile e Desktop em perfil sem extensões. Registro versão do navegador e do Lighthouse, ambiente, URL, LCP, CLS, TBT e relatório. Repito as execuções para observar variabilidade. Esses resultados são de laboratório; dados reais do CrUX dependem de disponibilidade e devem ser registrados separadamente. O procedimento permanece pendente e não foi executado nesta missão. Não exige instalação de dependências.
 
+### Aceite humano subsequente no localhost
+
+Depois do registro acima, o autor confirmou o aceite integral da versão local no localhost, incluindo o sistema visual documentado em `DESIGN_SYSTEM.md`, a navegação ClientRouter e a transição compartilhada entre a página inicial e o estudo de caso do LilacKeys, além dos refinamentos de apresentação do projeto e das métricas. O estado anterior “aceite humano pendente” descreve a etapa inicial e foi superado por esse aceite posterior. Trata-se de validação humana relatada pelo autor; SENTINEL revisou evidências sob modo somente leitura e não repetiu cliques nem a inspeção visual integral no navegador.
+
+O diff local observado nesta etapa corresponde aos refinamentos de métricas, composição responsiva e compartilhamento das transições nomeadas `lilackeys-surface`, `lilackeys-title` e `lilackeys-image`. Esses ajustes seguem no worktree sem commit e não fazem parte do baseline publicado `v1.0.0`.
+
 ## MISSÃO 010.4.3 | Validação do Preview
 
 Segundo o autor, o Preview do commit `ee3146f` ficou Ready em 6 s. `git ls-remote` confirmou a feature em `ee3146f` e `main` em `d2a7413`. O diff `7c67f25..ee3146f` contém apenas README e os dois documentos, sem alterações de código ou assets. A evidência anterior de build com cinco rotas permanece válida para o código daquele checkpoint.
@@ -217,11 +223,13 @@ A indexabilidade oficial e as verificações de produção ficam para após inte
 
 Segundo o autor, o PR #2 foi integrado e o deploy de produção do commit `58acc5d` ficou Ready em 6 s. O build gerou cinco páginas em 5,26 s. O Production Acceptance registrou 17/17, sem impedimentos visuais ou funcionais no escopo conferido. A consulta `git ls-remote --heads` executada por ATLAS nesta etapa mostrou somente `main` em `58acc5d`, após a remoção remota da feature.
 
-Em 28/12/2026, o autor forneceu resultados de laboratório do Lighthouse 13.6.0, Chromium 159, em aba anônima, para https://gufvr.vercel.app/pt-br/. Desktop registrou Performance 100, Accessibility 100, Best Practices 100, SEO 100 e Agentic Browsing 2/2. FCP e LCP foram 0,3 s, TBT 40 ms, CLS 0 e Speed Index 0,4 s. Mobile registrou 94, 100, 100, 100 e 2/2, respectivamente, com FCP e LCP de 1,1 s, TBT 300 ms, CLS 0 e Speed Index 1,1 s. Houve aviso sobre extensões, sem causalidade estabelecida. SEO 100 não garante indexação e Accessibility 100 não certifica conformidade WCAG.
+Em 28/12/2026, o autor forneceu resultados de laboratório do Lighthouse 13.6.0, Chromium 159, em aba anônima, para https://gufvr.vercel.app/pt-br/. Desktop registrou Performance 100, Accessibility 100, Best Practices 100, SEO 100 e Agentic Browsing 2/2. FCP e LCP foram 0,3 s, TBT 40 ms, CLS 0 e Speed Index 0,4 s. Mobile registrou 94, 100, 100, 100 e 2/2, respectivamente, com FCP e LCP de 1,1 s, TBT 300 ms, CLS 0 e Speed Index 1,1 s. Houve aviso sobre extensões, sem causalidade estabelecida. SEO 100 não garante indexação e Accessibility 100 não certifica conformidade WCAG. Esses números são a baseline de laboratório informada para a release; não foram reproduzidos independentemente nesta etapa.
 
 No LinkedIn Post Inspector, o autor observou a imagem recuperada, o título `Portfólio | Gustavo Favero` e o domínio reconhecido. O aviso editorial sobre a descrição de 100 caracteres não foi impeditivo.
 
-Registro o sign-off de prontidão como **APPROVED** para o escopo validado. Os resultados de produção são relatos do autor, sem reprodução independente nesta etapa. A release e a tag ainda não foram executadas e dependem de autorização humana específica. O ciclo pré-release está concluído; as propostas 011 e 012 permanecem pós-release, sem início de implementação.
+No momento deste sign-off, o parecer de prontidão era **APPROVED** para o escopo validado. O autor reportou que a release v1.0.0 foi publicada em 28/12/2026. A API pública do GitHub confirma a release `v1.0.0` como publicada em `2026-12-29T01:42:26Z` (28/12/2026 22:42:26 BRT); a tag local `v1.0.0` resolve ao commit `aa624e5`. O Production Acceptance **17/17**, o deploy Ready em 6 s, o build de cinco páginas em 5,26 s e os resultados Lighthouse acima permanecem evidências informadas pelo autor, não reproduzidas nesta etapa documental. O ciclo pré-release está concluído; as propostas 011 e 012 permanecem pós-release, sem início de implementação. A v1.1.0 continua apenas proposta.
+
+Na consulta remota de 30/12/2026, a API do GitHub confirmou `main` em `d36f190`, merge do PR #3 (`docs/simplify-readme`) sobre `aa624e5`. O PR #3 está fechado e integrado. Localmente, esta sessão permaneceu em `docs/simplify-readme`/`959ba98`; `main` e a tag local `v1.0.0` estavam em `aa624e5`, com a branch local `main` dois commits atrás de `origin/main`. Não fiz fetch nem atualizei refs locais; a confirmação de `main` remoto veio do recurso GitHub, sem substituir o estado local.
 
 ### Notas da release proposta
 
